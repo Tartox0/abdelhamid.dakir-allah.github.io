@@ -3,802 +3,937 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abdelhamid — Physique théorique et computationnelle · UM6P SAEP">
-  <title>Abdelhamid DAKIR-ALLAH</title>
+  <title>Abdelhamid Dakir-Allah · Physique de la matière condensée</title>
+  <meta name="description" content="Abdelhamid Dakir-Allah, élève ingénieur en physique à la SAEP (UM6P). Graphène rhomboédrique multicouche, liaisons fortes, magnétisme de Hubbard en champ moyen.">
+  <meta property="og:title" content="Abdelhamid Dakir-Allah">
+  <meta property="og:description" content="Physique de la matière condensée : graphène rhomboédrique, liaisons fortes, Hubbard. SAEP, UM6P.">
+  <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%232A3FD1' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%232A3FD1'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{
-            delimiters:[
-              {left:'$$',right:'$$',display:true},
-              {left:'\\[',right:'\\]',display:true},
-              {left:'\\(',right:'\\)',display:false}
-            ],
-            throwOnError:false
-          });"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
 
   <style>
-    /* ── VARIABLES ─────────────────────────────────── */
     :root {
-      --bg:       #0b0b0e;
-      --bg-1:     #111115;
-      --bg-2:     #181820;
-      --bg-3:     #1e1e2a;
+      --paper:   #F5F6F3;
+      --paper-2: #ECEEE9;
+      --ink:     #14171C;
+      --ink-2:   #4A515C;
+      --ink-3:   #767D88;
+      --rule:    #D8DBD4;
+      --accent:  #2A3FD1;
+      --accent-soft: rgba(42, 63, 209, 0.08);
 
-      --cream:    #dfd3bc;
-      --cream-2:  #b0a08a;
-      --cream-3:  #6e6050;
+      --serif: 'STIX Two Text', 'Times New Roman', serif;
+      --sans:  'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-      --gold:     #c49456;
-      --gold-2:   #8a6430;
-      --gold-glow:rgba(196,148,86,0.14);
-
-      --silver:   #8aa0b8;
-      --border:   rgba(196,148,86,0.20);
-      --border-2: rgba(196,148,86,0.09);
-
-      --fd: 'Inter', sans-serif;
-      --fh: 'Inter', sans-serif;
-      --fb: 'Inter', sans-serif;
-      --fc: 'JetBrains Mono', monospace;
-
-      --ease: 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      --pad:  clamp(80px, 10vw, 130px);
-      --side: clamp(24px, 8vw, 110px);
+      --wrap:   1160px;
+      --gutter: clamp(20px, 5vw, 56px);
+      --header: 60px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper:   #15171B;
+        --paper-2: #1B1E23;
+        --ink:     #E8E9E5;
+        --ink-2:   #AEB3BB;
+        --ink-3:   #7F858F;
+        --rule:    #2B2F36;
+        --accent:  #8F9CFF;
+        --accent-soft: rgba(143, 156, 255, 0.10);
+      }
     }
 
-    /* ── RESET ─────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
-      background: var(--bg);
-      color: var(--cream);
-      font-family: var(--fb);
-      font-weight: 400;
-      line-height: 1.78;
-      overflow-x: hidden;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1.125rem/1.62 var(--serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    ::selection { background: var(--gold-glow); color: var(--gold); }
-    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    ::selection { background: var(--accent); color: var(--paper); }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.86em; }
 
-    /* ── AMBIENT LAYER ─────────────────────────────── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 60% at 15% 25%, rgba(196,148,86,0.04) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 50% at 85% 75%, rgba(138,160,184,0.04) 0%, transparent 60%);
-      pointer-events: none; z-index: 0;
-    }
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.55) 100%);
-      pointer-events: none; z-index: 0;
-    }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+    .sans { font-family: var(--sans); }
 
-    /* ── CANVAS ────────────────────────────────────── */
-    #bg-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .skip {
+      position: absolute; left: 12px; top: -48px; z-index: 50;
+      background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px;
+      font: 500 0.9rem var(--sans); text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
 
-    /* ── NAV ────────────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 26px var(--side);
-      display: flex; align-items: center; justify-content: space-between;
-      transition: background var(--ease), padding var(--ease);
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
     }
-    nav.scrolled {
-      background: rgba(11,11,14,0.88);
-      backdrop-filter: blur(14px);
-      padding: 16px var(--side);
-      border-bottom: 1px solid var(--border-2);
+    .site-header.is-scrolled { border-bottom-color: var(--rule); }
+    .site-header .wrap {
+      height: var(--header);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
-    .nav-logo {
-      font-family: var(--fd); font-size: 1.05rem; font-weight: 600;
-      letter-spacing: 0.1em; color: var(--gold); cursor: default;
+    .brand {
+      font: 600 1.05rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap;
     }
-    .nav-links { display: flex; gap: 34px; list-style: none; }
-    .nav-links a {
-      font-family: var(--fb); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--cream-2);
-      position: relative; transition: color var(--ease);
+    .nav { display: flex; gap: 4px; font-family: var(--sans); font-size: 0.93rem; overflow-x: auto; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap;
     }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -2px; left: 0;
-      width: 0; height: 1px; background: var(--gold); transition: width var(--ease);
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-links a:hover::after { width: 100%; }
+    .nav a:hover { color: var(--ink); background: var(--paper-2); }
+    .nav a[aria-current="true"] { color: var(--ink); }
 
-    /* ── HERO ───────────────────────────────────────── */
-    #hero {
-      position: relative; min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; padding: 0 24px; z-index: 2;
+    /* Hero */
+    .hero { padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 9vw, 112px); }
+    .hero .wrap {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(40px, 6vw, 80px); align-items: center;
     }
-    .hero-eyebrow {
-      font-family: var(--fc); font-size: 0.66rem;
-      letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
-      margin-bottom: 30px; opacity: 0; animation: fadeUp 1s ease 0.3s forwards;
+    .hero h1 {
+      font-weight: 600; font-size: clamp(2.75rem, 6.4vw, 4.9rem);
+      line-height: 1.0; letter-spacing: -0.018em; margin-bottom: 0.45em;
     }
-    .hero-name {
-      font-family: var(--fd); font-size: clamp(3.4rem, 9vw, 6.5rem);
-      font-weight: 600; line-height: 0.95; letter-spacing: -0.02em; color: var(--cream);
-      opacity: 0; animation: fadeUp 1s ease 0.6s forwards;
+    .hero .intro { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 36ch; }
+    .hero .intro strong { color: var(--ink); font-weight: 500; }
+    .hero-links {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; font-family: var(--sans); font-size: 0.95rem;
     }
-    .hero-name span { color: var(--gold); }
-    .hero-rule {
-      width: 52px; height: 2px;
-      background: var(--gold);
-      margin: 32px auto; opacity: 0; animation: fadeIn 1s ease 1.0s forwards;
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 8px; text-decoration: none;
+      border: 1px solid var(--rule); color: var(--ink); background: transparent;
+      font: 500 0.95rem var(--sans); cursor: pointer; transition: background 0.15s, border-color 0.15s;
     }
-    .hero-subtitle {
-      font-family: var(--fh); font-size: clamp(0.95rem, 2vw, 1.15rem);
-      font-weight: 400; color: var(--cream-2); max-width: 480px;
-      letter-spacing: 0.01em; line-height: 1.7;
-      opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
-    }
-    .hero-tags {
-      display: flex; gap: 18px; margin-top: 38px;
-      flex-wrap: wrap; justify-content: center;
-      opacity: 0; animation: fadeUp 1s ease 1.5s forwards;
-    }
-    .hero-tag {
-      font-family: var(--fc); font-size: 0.62rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--cream-3);
-      padding: 5px 13px; border: 1px solid var(--border-2); border-radius: 3px;
-    }
-    .hero-equation {
-      position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%);
-      color: var(--cream-3);
-      opacity: 0; animation: fadeIn 2s ease 2.2s forwards;
-    }
-    .hero-equation .katex-display { opacity: 0.22; margin: 0; }
-    .hero-equation .katex         { font-size: 0.85rem !important; }
-    .scroll-ind {
-      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      opacity: 0; animation: fadeIn 1s ease 2.4s forwards;
-    }
-    .scroll-ind span {
-      font-family: var(--fc); font-size: 0.58rem;
-      letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream-3);
-    }
-    .scroll-line {
-      width: 1px; height: 38px;
-      background: linear-gradient(180deg, var(--gold), transparent);
-      animation: pulse 2.2s ease infinite;
-    }
+    .btn:hover { background: var(--paper-2); border-color: var(--ink-3); text-decoration: none; }
+    .btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn-primary:hover { background: var(--ink); opacity: 0.88; }
+    .btn svg { width: 16px; height: 16px; flex: none; }
 
-    /* ── SECTION COMMON ─────────────────────────────── */
-    section { position: relative; padding: var(--pad) var(--side); z-index: 2; }
-    section + section { border-top: 1px solid var(--border-2); }
-    .sh { display: flex; align-items: baseline; gap: 18px; margin-bottom: 58px; }
-    .sn {
-      font-family: var(--fd); font-size: 2.2rem; font-weight: 500;
-      color: var(--bg-3); line-height: 1; user-select: none; letter-spacing: -0.05em;
+    /* Band figure */
+    .band {
+      border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2);
+      padding: clamp(14px, 2vw, 22px);
     }
-    .st { font-family: var(--fh); font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 600; color: var(--cream); letter-spacing: -0.02em; }
-    .st span { color: var(--gold); }
-
-    /* ── REVEAL ANIMATION ───────────────────────────── */
-    .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .rv.on { opacity: 1; transform: none; }
-    .rv-d1 { transition-delay: 0.1s; }
-    .rv-d2 { transition-delay: 0.2s; }
-    .rv-d3 { transition-delay: 0.3s; }
-
-    /* ── ABOUT ──────────────────────────────────────── */
-    .about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 60px; align-items: start; }
-    .portrait-wrap { position: relative; width: 220px; }
-    .portrait-wrap::after {
-      content: ''; position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
-      border: 1px solid var(--border-2); z-index: -1; border-radius: 4px;
+    .band-plot { position: relative; }
+    .band canvas { display: block; width: 100%; aspect-ratio: 5 / 4; }
+    .band-controls {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) 4.6em; align-items: center;
+      gap: 10px 14px; margin-top: 14px; font-family: var(--sans); font-size: 0.9rem; color: var(--ink-2);
     }
-    .portrait-frame { border: 1px solid var(--border); background: var(--bg-1); overflow: hidden; border-radius: 4px; }
-    .about-body p { color: var(--cream-2); font-size: 1.02rem; line-height: 1.85; margin-bottom: 18px; }
-    .about-body p strong { color: var(--cream); font-weight: 500; }
-    .dots { display: flex; flex-direction: column; gap: 11px; margin-top: 30px; }
-    .dot-item { display: flex; align-items: baseline; gap: 13px; font-size: 0.88rem; color: var(--cream-2); }
-    .dot { width: 5px; height: 5px; background: var(--gold); flex-shrink: 0; margin-top: 0.35em; }
-
-    /* ── RESEARCH ───────────────────────────────────── */
-    .rf {
-      border: 1px solid var(--border); background: var(--bg-1); border-radius: 6px;
-      padding: 42px 46px; margin-bottom: 44px; position: relative; overflow: hidden;
+    .band-controls output { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; font-weight: 500; }
+    .band input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+    .band-readout {
+      display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
     }
-    .rl { font-family: var(--fc); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .rf h3 { font-family: var(--fh); font-size: 1.35rem; font-weight: 500; color: var(--cream); margin-bottom: 16px; max-width: 620px; line-height: 1.4; }
-    .rf p { color: var(--cream-2); font-size: 0.94rem; line-height: 1.82; max-width: 680px; }
-    .r-meta { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border-2); }
-    .r-meta-item { display: flex; flex-direction: column; gap: 5px; }
-    .ml { font-family: var(--fc); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream-3); }
-    .mv { font-size: 0.88rem; color: var(--cream); font-weight: 500; }
-    .stages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
-    .sc { border: 1px solid var(--border-2); border-radius: 6px; background: var(--bg-1); padding: 30px 34px; transition: border-color var(--ease), transform var(--ease); }
-    .sc:hover { border-color: var(--border); transform: translateY(-3px); }
-    .sc .status { font-family: var(--fc); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 11px; }
-    .sc .status.pot { color: var(--cream-3); }
-    .sc h4 { font-family: var(--fh); font-size: 1.05rem; font-weight: 500; color: var(--cream); margin-bottom: 8px; }
-    .sc .sup { font-size: 0.85rem; color: var(--cream-2); margin-bottom: 11px; }
-    .sc p { font-size: 0.88rem; color: var(--cream-3); line-height: 1.6; }
-    .sc .dur { margin-top: 14px; font-family: var(--fc); background: var(--bg-2); display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 0.65rem; color: var(--cream-2); }
+    .band-readout b { color: var(--ink); font-weight: 600; }
+    .band figcaption { margin-top: 12px; font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
 
-    /* ── PROJECTS ───────────────────────────────────── */
-    .pg { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-    .pc { background: var(--bg-1); border: 1px solid var(--border-2); border-radius: 6px; padding: 38px; position: relative; overflow: hidden; transition: border-color var(--ease), transform var(--ease); }
-    .pc:hover { border-color: var(--border); transform: translateY(-3px); }
-    .peq {
-      position: absolute; bottom: 24px; right: 24px;
-      font-size: 0.75rem; font-family: var(--fc);
-      color: var(--bg-3); transition: color var(--ease); pointer-events: none; line-height: 1;
+    /* Sections */
+    .section { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--rule); }
+    .section-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+    .section h2 {
+      font-weight: 600; font-size: 1.65rem; line-height: 1.2; letter-spacing: -0.01em;
+      position: sticky; top: calc(var(--header) + 28px); align-self: start;
     }
-    .pc:hover .peq { color: rgba(196,148,86,0.15); }
-    .peq .katex { font-size: inherit !important; }
+    .section-lede { color: var(--ink-2); max-width: 62ch; margin-bottom: 28px; }
 
-    .pn { font-family: var(--fc); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
-    .pc h3 { font-family: var(--fh); font-size: 1.15rem; font-weight: 600; color: var(--cream); margin-bottom: 14px; line-height: 1.35; letter-spacing: -0.01em; }
-    .pc p { font-size: 0.9rem; color: var(--cream-2); line-height: 1.7; margin-bottom: 26px; }
-    .ptags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ptag { font-family: var(--fc); font-size: 0.6rem; color: var(--cream-2); padding: 4px 10px; background: var(--bg-2); border-radius: 4px; }
-    .pl { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-family: var(--fc); font-size: 0.7rem; font-weight: 500; text-transform: uppercase; color: var(--gold); transition: gap var(--ease); }
-    .pl:hover { gap: 14px; }
-
-    /* ── REPORTS ────────────────────────────────────── */
-    .rl-wrap { display: flex; flex-direction: column; gap: 12px; }
-    .ri { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 24px 32px; background: var(--bg-1); border: 1px solid var(--border-2); border-radius: 6px; cursor: pointer; transition: border-color var(--ease); }
-    .ri:hover { border-color: var(--border); }
-    .ri-info { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
-    .ri-title { font-family: var(--fh); font-size: 1.05rem; font-weight: 500; color: var(--cream); }
-    .ri-meta { font-family: var(--fc); font-size: 0.65rem; color: var(--cream-3); }
-    .ri-btn { font-family: var(--fc); font-size: 0.65rem; text-transform: uppercase; color: var(--cream-2); background: var(--bg-2); padding: 8px 16px; border-radius: 4px; transition: all var(--ease); white-space: nowrap; }
-    .ri:hover .ri-btn { color: var(--bg); background: var(--gold); }
-
-    /* ── SKILLS ─────────────────────────────────────── */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 44px; }
-    .sg h4 { font-family: var(--fh); font-size: 1rem; font-weight: 500; color: var(--gold); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-2); }
-    .sl { display: flex; flex-direction: column; gap: 12px; }
-    .si { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--cream-2); }
-    .si-dot { width: 4px; height: 4px; background: var(--cream-3); flex-shrink: 0; }
-
-    /* ── CONTACT ─────────────────────────────────────── */
-    #contact { text-align: center; padding-bottom: calc(var(--pad) * 1.5); }
-    .clinks { display: flex; gap: 46px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
-    .clink { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 32px; background: var(--bg-1); border: 1px solid var(--border-2); border-radius: 6px; transition: border-color var(--ease), transform var(--ease); }
-    .clink:hover { border-color: var(--border); transform: translateY(-4px); }
-    .cl-label { font-family: var(--fc); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream-3); }
-    .cl-val { font-family: var(--fd); font-size: 1rem; font-weight: 500; color: var(--cream); }
-
-    /* ── FOOTER ──────────────────────────────────────── */
-    footer { padding: 32px var(--side); border-top: 1px solid var(--border-2); display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; background: var(--bg-1); }
-    .fn { font-family: var(--fd); font-size: 0.85rem; font-weight: 500; color: var(--cream-3); }
-    .feq { font-size: 0.75rem; font-family: var(--fc); color: var(--cream-3); opacity: 0.6; }
-    .feq .katex { font-size: inherit !important; }
-
-    /* ── KEYFRAMES ───────────────────────────────────── */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 0.85; transform: scaleY(1.1); } }
-
-    /* ── RESPONSIVE ──────────────────────────────────── */
-    @media (max-width: 800px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .portrait-wrap { width: 180px; }
-      .rf { padding: 32px 24px; }
-      .pc { padding: 32px 24px; }
-      .ri { flex-direction: column; align-items: flex-start; }
+    /* Timeline entries (research, education) */
+    .entries > li {
+      display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px;
+      padding: 28px 0; border-top: 1px solid var(--rule);
     }
-    @media (max-width: 520px) {
-      .nav-links { display: none; }
-      .hero-tags { display: none; }
-      footer { flex-direction: column; gap: 16px; text-align: center; }
+    .entries > li:first-child { border-top: 0; padding-top: 0; }
+    .when {
+      font: 500 0.9rem/1.5 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 0.25em;
+    }
+    .status {
+      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 500;
+    }
+    .entries h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px; letter-spacing: -0.005em; }
+    .entries p { color: var(--ink-2); max-width: 64ch; }
+    .entries p + p { margin-top: 10px; }
+    .meta { margin-top: 12px; font: 400 0.9rem/1.5 var(--sans); color: var(--ink-3); }
+    .meta span + span::before { content: "/"; margin: 0 8px; color: var(--rule); }
+    .highlight { color: var(--ink); }
+
+    /* Projects */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 8px; font-family: var(--sans);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font: 500 0.88rem var(--sans); color: var(--ink-2); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px; padding: 6px 13px; cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--ink-3); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .chip .n { opacity: 0.6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+    .link-btn {
+      font: 500 0.88rem var(--sans); color: var(--ink-2); background: none; border: 0; padding: 6px 2px;
+      cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--rule);
+    }
+    .link-btn:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+    .projects > li { border-bottom: 1px solid var(--rule); }
+    .projects > li[hidden] { display: none; }
+    .projects summary {
+      list-style: none; cursor: pointer;
+      display: grid; grid-template-columns: minmax(0, 1fr) 11rem 20px; gap: 20px; align-items: baseline;
+      padding: 22px 12px 22px 0; margin: 0 -12px 0 0;
+      border-radius: 6px;
+    }
+    .projects summary::-webkit-details-marker { display: none; }
+    .projects summary:hover h3 { color: var(--accent); }
+    .projects h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.3; transition: color 0.15s; }
+    .projects .lede { color: var(--ink-2); font-size: 1.02rem; margin-top: 4px; max-width: 62ch; }
+    .projects .domain { font: 400 0.88rem/1.4 var(--sans); color: var(--ink-3); text-align: right; }
+    .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform 0.2s ease; align-self: start; margin-top: 0.3em; }
+    details[open] .chev { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+    .panel {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px;
+      padding: 0 0 28px;
+    }
+    .panel ul { display: grid; gap: 8px; max-width: 66ch; }
+    .panel li { position: relative; padding-left: 18px; color: var(--ink-2); font-size: 1.02rem; }
+    .panel li::before {
+      content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 1px; background: var(--ink-3);
+    }
+    .panel .eq {
+      align-self: start; padding: 10px 16px; border-radius: 8px; background: var(--paper-2);
+      color: var(--ink); font-size: 1.05rem; white-space: nowrap;
+    }
+    .panel-foot {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+      font: 400 0.9rem var(--sans); color: var(--ink-3);
+    }
+    .panel-foot a { font-weight: 500; }
+
+    /* Education / skills */
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--rule); }
+    .facts h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; }
+    .facts ul { display: grid; gap: 4px; color: var(--ink-2); font-size: 1rem; }
+    .facts .muted { color: var(--ink-3); }
+
+    /* Contact */
+    .contact-mail {
+      display: inline-block; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 500; letter-spacing: -0.01em;
+      word-break: break-word; margin: 6px 0 24px;
+    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font: 400 0.88rem var(--sans); color: var(--ink-3); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero .intro { max-width: 46ch; }
+      .section-grid { grid-template-columns: 1fr; }
+      .section h2 { position: static; }
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 1.0625rem; }
+      .brand { font-size: 0.98rem; }
+      .nav { font-size: 0.88rem; }
+      .nav a { padding: 6px 7px; }
+      .entries > li { grid-template-columns: 1fr; gap: 4px; }
+      .projects summary { grid-template-columns: minmax(0, 1fr) 20px; }
+      .projects .domain { grid-column: 1; grid-row: 2; text-align: left; margin-top: -10px; }
+      .chev { grid-column: 2; grid-row: 1; }
+      .panel { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; }
+      .band-controls { grid-template-columns: 1fr 4em; }
+      .band-controls label { grid-column: 1 / -1; margin-bottom: -6px; }
+    }
+    @media (max-width: 440px) {
+      .brand { display: none; }
+      .nav { margin-left: -8px; }
+    }
+    @media print {
+      .site-header, .band-controls, .toolbar, .skip { display: none; }
+      details > *:not(summary) { display: block !important; }
+      .section { border: 0; padding: 24px 0; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <canvas id="bg-canvas"></canvas>
-
-  <nav id="nav">
-    <div class="nav-logo">A · D</div>
-    <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#research">Recherche</a></li>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <section id="hero">
-    <p class="hero-eyebrow">UM6P · School Of Applied Physics & Engineering</p>
-    <h1 class="hero-name">Abdelhamid <span>DAKIR-ALLAH</span></h1>
-    <div class="hero-rule"></div>
-    <p class="hero-subtitle">
-      Physique théorique &amp; computationnelle<br>
-      Matériaux quantiques · Matière condensée
-    </p>
-    <div class="hero-tags">
-      <span class="hero-tag">Tight-Binding</span>
-      <span class="hero-tag">Graphène · hBN</span>
-      <span class="hero-tag">Ab Initio</span>
-      <span class="hero-tag">Mathematica</span>
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top">A. Dakir-Allah</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#recherche">Recherche</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="hero-equation">
-      \[\frac{\partial f}{\partial t} + \mathbf{v} \cdot \nabla_{\!r}\, f + \frac{q}{m}\bigl(\mathbf{E} + \mathbf{v}\times\mathbf{B}\bigr)\cdot\nabla_{\!v}\, f = 0\]
-    </div>
-    <div class="scroll-ind">
-      <span>Défiler</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+  </header>
 
-  <section id="about">
-    <div class="sh rv">
-      <span class="sn">01</span>
-      <h2 class="st">À <span>propos</span></h2>
-    </div>
-    <div class="about-grid">
+  <main id="contenu">
+    <section class="hero" aria-labelledby="nom">
+      <div class="wrap">
+        <div>
+          <h1 id="nom">Abdelhamid<br>Dakir-Allah</h1>
+          <p class="intro">
+            Élève ingénieur en physique à la <strong>SAEP de l'UM6P</strong> (Benguerir, Maroc).
+            Je travaille en matière condensée théorique sur le graphène rhomboédrique multicouche,
+            les modèles de liaisons fortes et le magnétisme de Hubbard en champ moyen.
+          </p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="mailto:abdelhamid.dakir-allah@um6p.ma">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>
+              Me contacter
+            </a>
+            <a class="btn" href="https://github.com/Tartox0/" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/abdelhamid-d-327788378" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
 
-      <div class="rv">
-        <div class="portrait-wrap">
-          <div class="portrait-frame">
-            <svg viewBox="0 0 220 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="bg" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#c49456" stop-opacity="0.07"/>
-                  <stop offset="100%" stop-color="#c49456" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <circle cx="110" cy="110" r="106" fill="url(#bg)"/>
-              <polygon points="110,24 183,68 183,152 110,196 37,152 37,68"
-                fill="none" stroke="#c49456" stroke-width="0.7" stroke-opacity="0.42"/>
-              <line x1="110" y1="110" x2="110" y2="24"  stroke="#c49456" stroke-width="0.3" stroke-opacity="0.18"/>
-              <line x1="110" y1="110" x2="183" y2="68"  stroke="#c49456" stroke-width="0.3" stroke-opacity="0.18"/>
-              <line x1="110" y1="110" x2="183" y2="152" stroke="#c49456" stroke-width="0.3" stroke-opacity="0.18"/>
-              <line x1="110" y1="110" x2="110" y2="196" stroke="#c49456" stroke-width="0.3" stroke-opacity="0.18"/>
-              <line x1="110" y1="110" x2="37"  y2="152" stroke="#c49456" stroke-width="0.3" stroke-opacity="0.18"/>
-              <line x1="110" y1="110" x2="37"  y2="68"  stroke="#c49456" stroke-width="0.3" stroke-opacity="0.18"/>
-              <circle cx="110" cy="110" r="62" fill="none" stroke="#8aa0b8" stroke-width="0.38" stroke-opacity="0.20"/>
-              <circle cx="110" cy="110" r="40" fill="none" stroke="#8aa0b8" stroke-width="0.34" stroke-opacity="0.17"/>
-              <circle cx="110" cy="110" r="22" fill="none" stroke="#8aa0b8" stroke-width="0.30" stroke-opacity="0.14"/>
-              <circle cx="110" cy="24"  r="2.4" fill="none" stroke="#c49456" stroke-width="0.8" stroke-opacity="0.60"/>
-              <circle cx="183" cy="68"  r="2.4" fill="none" stroke="#c49456" stroke-width="0.8" stroke-opacity="0.60"/>
-              <circle cx="183" cy="152" r="2.4" fill="none" stroke="#c49456" stroke-width="0.8" stroke-opacity="0.60"/>
-              <circle cx="110" cy="196" r="2.4" fill="none" stroke="#c49456" stroke-width="0.8" stroke-opacity="0.60"/>
-              <circle cx="37"  cy="152" r="2.4" fill="none" stroke="#c49456" stroke-width="0.8" stroke-opacity="0.60"/>
-              <circle cx="37"  cy="68"  r="2.4" fill="none" stroke="#c49456" stroke-width="0.8" stroke-opacity="0.60"/>
-              <circle cx="110" cy="110" r="3.2" fill="#c49456" fill-opacity="0.35"/>
-              <circle cx="110" cy="110" r="1.6" fill="#c49456" fill-opacity="0.72"/>
-              <text x="110" y="100" fill="#c49456" font-size="8" text-anchor="middle" opacity="0.50" font-family="'JetBrains Mono',monospace">Γ</text>
-              <text x="110" y="16"  fill="#c49456" font-size="7" text-anchor="middle" opacity="0.42" font-family="'JetBrains Mono',monospace">K</text>
-              <text x="191" y="64"  fill="#c49456" font-size="7" text-anchor="start"  opacity="0.42" font-family="'JetBrains Mono',monospace">K'</text>
-              <text x="110" y="218" fill="#c49456" font-size="7" text-anchor="middle" opacity="0.30" font-family="'JetBrains Mono',monospace">Zone de Brillouin — Graphène</text>
-            </svg>
+        <figure class="band" aria-labelledby="band-caption">
+          <div class="band-plot">
+            <canvas id="band-canvas" role="img" aria-label="Structure de bandes du graphène ABC près du point K, calculée en direct."></canvas>
+          </div>
+          <div class="band-controls">
+            <label for="n-layers">Nombre de couches</label>
+            <input id="n-layers" type="range" min="1" max="8" step="1" value="3">
+            <output for="n-layers" id="n-out">N = 3</output>
+
+            <label for="u-bias">Potentiel entre couches extrêmes</label>
+            <input id="u-bias" type="range" min="0" max="150" step="5" value="0">
+            <output for="u-bias" id="u-out">0 meV</output>
+          </div>
+          <div class="band-readout" aria-live="polite">
+            <span>Bande basse à |k − K| = 0,02 Å⁻¹ : <b id="r-flat">–</b></span>
+            <span>Gap : <b id="r-gap">–</b></span>
+          </div>
+          <figcaption id="band-caption">
+            Bandes du graphène ABC à N couches près du point K (liaisons fortes, γ₀ = 3,16 eV, γ₁ = 0,38 eV).
+            Quand N augmente, les deux bandes centrales s'aplatissent (E ∝ k<sup>N</sup>) ; un potentiel entre couches ouvre un gap.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RECHERCHE -->
+    <section class="section" id="recherche" aria-labelledby="h-recherche">
+      <div class="wrap section-grid">
+        <h2 id="h-recherche">Recherche</h2>
+        <div>
+          <ol class="entries">
+            <li>
+              <div class="when">2026<br><span class="status">En préparation</span></div>
+              <div>
+                <h3>Article pour Physical Review B : magnétisme du graphène rhomboédrique ABC</h3>
+                <p>Structure de bandes du graphène ABC multicouche, transition vers l'état antiferromagnétique de couche (layer-antiferromagnetic) et températures critiques associées.</p>
+                <p class="meta"><span>Avec M. Achehboune (UM6P) et L. Henrard (UNamur)</span></p>
+              </div>
+            </li>
+            <li>
+              <div class="when">Août 2026</div>
+              <div>
+                <h3>Stage de recherche, Université de Namur</h3>
+                <p>Développement d'un code de liaisons fortes auto-cohérent avec spin, intégrant le modèle de Hubbard en champ moyen, appliqué au graphène multicouche rhomboédrique ABC.</p>
+                <p class="meta"><span>Encadrant : Pr. Luc Henrard</span><span>Namur, Belgique</span></p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2026 – 2028<br><span class="status">En cours</span></div>
+              <div>
+                <h3>Projet RISE-X : états quantiques et excitoniques dans les matériaux 2D</h3>
+                <p>Ingénierie géométrique (empilement, torsion, contrainte) des états électroniques dans les matériaux 2D, en particulier le graphène sur hBN en configuration moiré. Solveurs de liaisons fortes auto-cohérents en Python, avec une extension prévue vers les fonctions de Wannier puis GW + BSE pour les excitons.</p>
+                <p class="highlight">Classé premier des projets étudiants de la SAEP ; présenté en conférence plénière à la semaine d'intégration de l'UM6P (septembre 2026).</p>
+                <p class="meta"><span>Encadrant : Pr. Mohamed Achehboune</span><span>Programme pluriannuel, S6 à S10</span></p>
+              </div>
+            </li>
+            <li>
+              <div class="when">Automne 2026<br><span class="status">En cours</span></div>
+              <div>
+                <h3>Diffusion anormale et apprentissage automatique (AnDi Challenge)</h3>
+                <p>Identifier le modèle de diffusion (FBM, CTRW, LW, ATTM, SBM) à partir d'une trajectoire. Première étape : distinguer FBM et SBM en 1D sur données simulées, puis passer à l'apprentissage informé par la physique. Article visé : Physical Review E.</p>
+                <p class="meta"><span>Projet en binôme</span><span>Encadrants : Pr. Rhanbouri et Pr. Hicham</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="section" id="projets" aria-labelledby="h-projets">
+      <div class="wrap section-grid">
+        <h2 id="h-projets">Projets</h2>
+        <div>
+          <p class="section-lede">Projets de cours et projets personnels, chacun avec un rapport écrit. Cliquez sur un projet pour voir ce qui a été fait et obtenu.</p>
+
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Filtrer par domaine">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous<span class="n">13</span></button>
+              <button class="chip" type="button" data-filter="phys" aria-pressed="false">Physique<span class="n">5</span></button>
+              <button class="chip" type="button" data-filter="math" aria-pressed="false">Maths et statistiques<span class="n">4</span></button>
+              <button class="chip" type="button" data-filter="ing" aria-pressed="false">Ingénierie<span class="n">4</span></button>
+            </div>
+            <button class="link-btn" type="button" id="toggle-all">Tout déplier</button>
+          </div>
+
+          <!-- Pour activer un lien « Lire le rapport », déposer le PDF dans le dossier rapports/ avec le nom indiqué. -->
+          <ul class="projects">
+
+            <li data-cat="phys"><details>
+              <summary>
+                <div><h3>Liaisons fortes pour le graphène multicouche</h3>
+                  <p class="lede">Bandes du graphène mono-, bi- (AA, AB) et tricouche ABC, avec corrections de Hubbard en champ moyen.</p></div>
+                <span class="domain">Matière condensée</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Modèles effectifs de basse énergie par Schrieffer–Wolff : dispersion quadratique (AB, ordre 2) et cubique avec bandes plates (ABC, ordre 3) ; anneau nodal pour l'empilement AA.</li>
+                  <li>Rubans zigzag : ordre antiferromagnétique de bord et ouverture d'un gap en Hubbard champ moyen.</li>
+                  <li>Fonctions de Wannier maximalement localisées pour justifier une base orthogonale (S = 𝟙).</li>
+                </ul>
+                <div class="eq">\(H = -t\sum_{\langle ij\rangle} c_i^\dagger c_j + U\sum_i n_{i\uparrow}n_{i\downarrow}\)</div>
+                <div class="panel-foot"><span>Python</span><span>Travail préliminaire du projet RISE-X, rapport en cours de rédaction</span></div>
+              </div>
+            </details></li>
+
+            <li data-cat="phys"><details>
+              <summary>
+                <div><h3>Amortissement de Landau et équation de Vlasov</h3>
+                  <p class="lede">Dérivation analytique de l'amortissement de Landau et solveur Vlasov–Poisson écrit de zéro.</p></div>
+                <span class="domain">Physique des plasmas</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Fermeture de la hiérarchie BBGKY, relation de dispersion de Bohm–Gross, taux d'amortissement par prolongement analytique (contour de Landau, Sokhotski–Plemelj).</li>
+                  <li>Solveur semi-lagrangien <code>vlasov.py</code> : splitting de Strang d'ordre 2, advection spectrale, interpolation par splines cubiques, Poisson par FFT.</li>
+                  <li>Régimes non linéaires simulés : piégeage de particules, modes BGK, instabilité faisceau–plasma.</li>
+                </ul>
+                <div class="eq">\(\partial_t f + v\,\partial_x f - \tfrac{e}{m}E\,\partial_v f = 0\)</div>
+                <div class="panel-foot"><span>Python, NumPy, FFT</span><a href="rapports/landau-vlasov.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="phys"><details>
+              <summary>
+                <div><h3>Gaz quantiques idéaux : Fermi contre Bose</h3>
+                  <p class="lede">Comparaison analytique et numérique des deux statistiques dans l'ensemble grand-canonique.</p></div>
+                <span class="domain">Physique statistique</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Densités d'états : boîte 3D (ρ ∝ √ε) et piège harmonique isotrope (ρ ∝ ε²).</li>
+                  <li>Développement de Sommerfeld pour les fermions ; condensation de Bose–Einstein, fraction condensée et lois d'échelle en Γ(s)ζ(s).</li>
+                  <li>Numérique : potentiel chimique par la méthode de Brent, quadrature adaptative, changement de variable pour les intégrandes raides.</li>
+                </ul>
+                <div class="eq">\(\int_0^\infty \frac{x^{s-1}}{e^x-1}\,dx = \Gamma(s)\,\zeta(s)\)</div>
+                <div class="panel-foot"><span>Python, SciPy</span><a href="rapports/gaz-quantiques.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="phys"><details>
+              <summary>
+                <div><h3>Neutronique d'un petit réacteur modulaire NuScale</h3>
+                  <p class="lede">Simulation Monte Carlo d'un cœur de 37 assemblages (160 MWth) avec OpenMC ; k<sub>eff</sub> à 15 pcm de la référence.</p></div>
+                <span class="domain">Physique nucléaire</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Géométrie CSG exacte, données nucléaires ENDF/B-VII.1. k<sub>eff</sub> = 1,02801, écart de 15 pcm avec la référence publiée, attribué au format des données (HDF5 contre ACE) dans le domaine des résonances non résolues.</li>
+                  <li>10⁶ neutrons par cycle, 200 cycles inactifs (convergence suivie par l'entropie de Shannon) et 2 500 actifs, soit environ 30 h de calcul.</li>
+                  <li>Puissance crayon par crayon (17 × 17) : autoprotection des crayons au Gd₂O₃, pic thermique près du réflecteur, six creux axiaux au niveau des grilles.</li>
+                </ul>
+                <div class="eq">\(k_{\text{eff}} = 1{,}02801\)</div>
+                <div class="panel-foot"><span>OpenMC, Python</span><a href="rapports/nuscale-openmc.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="phys"><details>
+              <summary>
+                <div><h3>Transport électronique par Monte Carlo en C++</h3>
+                  <p class="lede">Résolution stochastique de l'équation de Boltzmann pour un électron dans un semi-conducteur ; courbe vitesse–champ.</p></div>
+                <span class="domain">Physique des semi-conducteurs</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Alternance vol libre et collision ; méthode du self-scattering de Rees (taux total Γ₀ constant, temps de vol τ = −ln(r)/Γ₀).</li>
+                  <li>Trois mécanismes de diffusion : phonons acoustiques (élastiques), phonons optiques (inélastiques, seuil ħω<sub>op</sub>), impuretés ionisées (Brooks–Herring).</li>
+                  <li>Générateur Mersenne Twister (mt19937). Résultat : vitesse de dérive v<sub>d</sub>(E).</li>
+                </ul>
+                <div class="eq">\(\tau = -\Gamma_0^{-1}\ln r\)</div>
+                <div class="panel-foot"><span>C++</span><a href="rapports/monte-carlo-bte.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="math"><details>
+              <summary>
+                <div><h3>Séries asymptotiques sous Mathematica</h3>
+                  <p class="lede">Un outil pour manipuler des développements en série, appliqué à des séries divergentes classiques.</p></div>
+                <span class="domain">Analyse asymptotique</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Outil <code>CustomAsymptoticProcessor</code> pour modifier des objets <code>SeriesData</code> terme à terme, en contournant les problèmes d'évaluation liés à <code>HoldAll</code>.</li>
+                  <li>Intégrale de Stieltjes : troncature optimale N* ≈ 1/g, erreur résiduelle en e<sup>−1/g</sup>.</li>
+                  <li>Stirling, J₀(x) aux grands x, approximation WKB ; approximants de Padé appliqués à Duffing, Schwarzschild et Van der Waals.</li>
+                </ul>
+                <div class="eq">\(Z(g) \sim \sum_n (-1)^n n!\,g^n\)</div>
+                <div class="panel-foot"><span>Mathematica</span><a href="rapports/series-asymptotiques.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="math"><details>
+              <summary>
+                <div><h3>Polynômes d'Hermite et oscillateur harmonique</h3>
+                  <p class="lede">Construction rigoureuse des polynômes d'Hermite et quantification de l'oscillateur harmonique.</p></div>
+                <span class="domain">Analyse</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Formule de Rodrigues, orthogonalité, puis complétude dans L²(ℝ) via la transformée de Fourier (régularisation gaussienne, Fubini, convergence dominée).</li>
+                  <li>Spectre E<sub>n</sub> = ħω(n + ½) obtenu par troncature de la série de Frobenius.</li>
+                  <li>Zéros réels (argument de Sturm) et situés dans la région classiquement permise (Cauchy–Lipschitz).</li>
+                </ul>
+                <div class="eq">\(E_n = \hbar\omega\left(n+\tfrac{1}{2}\right)\)</div>
+                <div class="panel-foot"><span>Python</span><a href="rapports/hermite.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="math"><details>
+              <summary>
+                <div><h3>Positivité des solutions d'équations d'évolution</h3>
+                  <p class="lede">Quand les solutions de x′ = Ax restent-elles positives, et comment se comportent-elles en temps long ?</p></div>
+                <span class="domain">Systèmes dynamiques</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Théorème de Metzler : e<sup>tA</sup> ≥ 0 pour tout t ≥ 0 si et seulement si les coefficients hors diagonale de A sont positifs.</li>
+                  <li>Perron–Frobenius continu : valeur propre dominante réelle et simple, convergence exponentielle contrôlée par le trou spectral.</li>
+                  <li>Cas périodique (théorie de Floquet) ; contre-exemple de Vinograd (1952) : spectre stable à chaque instant mais solutions qui divergent. Intégrateurs de Magnus.</li>
+                </ul>
+                <div class="eq">\(e^{tA} \geq 0 \iff a_{ij} \geq 0,\ i \neq j\)</div>
+                <div class="panel-foot"><span>Mathematica</span><a href="rapports/positivite-evolution.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="math"><details>
+              <summary>
+                <div><h3>Robustesse des systèmes électoraux</h3>
+                  <p class="lede">Pluralité, Borda et jugement majoritaire comparés par simulation, au-delà des théorèmes d'Arrow et de Gibbard–Satterthwaite.</p></div>
+                <span class="domain">Statistique</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>37,6 % de cycles de Condorcet en culture impartiale (test binomial exact, p &lt; 10⁻¹⁶).</li>
+                  <li>Manipulation par enterrement : test du χ² de Pearson (odds ratio de 7,8) ; le jugement majoritaire, fondé sur la médiane, résiste mieux.</li>
+                  <li>Régression logistique (AUC = 0,82) : l'entropie de Shannon des préférences est le premier facteur de manipulabilité. Validation sur les données réelles de PrefLib.</li>
+                </ul>
+                <div class="eq">\(\ln\frac{P}{1-P} = \beta_0 + \textstyle\sum_i \beta_i X_i\)</div>
+                <div class="panel-foot"><span>R</span><a href="rapports/systemes-electoraux.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="ing"><details>
+              <summary>
+                <div><h3>Radar acoustique : super-résolution par MUSIC</h3>
+                  <p class="lede">Localisation de sources sur un réseau de 10 capteurs ; MUSIC sépare deux sources à 4° là où la formation de voies échoue.</p></div>
+                <span class="domain">Traitement du signal</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Réseau linéaire uniforme (M = 10, d = λ/2) sous bruit blanc gaussien. Formation de voies limitée par le critère de Rayleigh (≈ 11,5°).</li>
+                  <li>MUSIC : séparation des sous-espaces signal et bruit par décomposition propre de la covariance ; lissage spatial pour les sources cohérentes.</li>
+                  <li>100 tirages Monte Carlo : erreur quadratique comparée à la borne de Cramér–Rao, effet de seuil vers −2 dB ; élargissement angulaire en 1/cos θ vérifié.</li>
+                </ul>
+                <div class="eq">\(P(\theta) = \lVert E_n^{H} a(\theta)\rVert^{-2}\)</div>
+                <div class="panel-foot"><span>Python</span><a href="rapports/radar-music.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="ing"><details>
+              <summary>
+                <div><h3>Poutre continue en acier à cinq travées</h3>
+                  <p class="lede">Dimensionnement d'une poutre S235 de 18 m, hyperstatique de degré 4 ; profilé IPE 270 retenu.</p></div>
+                <span class="domain">Mécanique des structures</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Moments sur appuis par l'équation des trois moments de Clapeyron : système tridiagonal 4 × 4.</li>
+                  <li>Vérifications ELU (IPE 270) et ELS : flèche de 4,18 mm, très inférieure à L/300.</li>
+                  <li>État de contrainte local par le cercle de Mohr, critères de Von Mises et de Tresca ; comparaison avec PyBar (Timoshenko contre Euler–Bernoulli).</li>
+                </ul>
+                <div class="eq">\(\sigma_{\text{VM}} = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}\)</div>
+                <div class="panel-foot"><span>Python, PyBar</span><a href="rapports/poutre-hyperstatique.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="ing"><details>
+              <summary>
+                <div><h3>Capteur autonome de niveau d'eau</h3>
+                  <p class="lede">Du circuit analogique au boîtier imprimé en 3D, avec une alimentation pulsée contre la corrosion des électrodes.</p></div>
+                <span class="domain">Électronique</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Étage collecteur commun (NPN S8050) : fonction de transfert par les lois de Kirchhoff, adaptation d'impédance vers le convertisseur analogique-numérique.</li>
+                  <li>Sondes alimentées seulement ≈ 1 % du temps pour limiter l'électrolyse et la corrosion.</li>
+                  <li>Boîtier paramétrique OpenSCAD imprimé en PLA, avec un passe-câble en chicane contre l'arrachement.</li>
+                </ul>
+                <div class="eq">\(\alpha = T_{\text{ON}}/T \approx 1\,\%\)</div>
+                <div class="panel-foot"><span>Arduino, OpenSCAD</span><a href="rapports/capteur-niveau-eau.pdf">Lire le rapport (PDF)</a></div>
+              </div>
+            </details></li>
+
+            <li data-cat="ing"><details>
+              <summary>
+                <div><h3>Visualiseur d'emplois du temps</h3>
+                  <p class="lede">Application web qui lit un calendrier ICS, affiche la semaine et exporte en PDF.</p></div>
+                <span class="domain">Développement web</span>
+                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </summary>
+              <div class="panel">
+                <ul>
+                  <li>Parseur ICS écrit à la main, sans bibliothèque externe.</li>
+                  <li>Mise en page de la semaine et export PDF depuis le navigateur.</li>
+                </ul>
+                <div class="panel-foot"><span>HTML, CSS, JavaScript</span><span>Août 2026</span><a href="https://github.com/Tartox0/" target="_blank" rel="noopener">Voir sur GitHub</a></div>
+              </div>
+            </details></li>
+
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section" id="parcours" aria-labelledby="h-parcours">
+      <div class="wrap section-grid">
+        <h2 id="h-parcours">Parcours</h2>
+        <div>
+          <ol class="entries">
+            <li>
+              <div class="when">Depuis 2025</div>
+              <div>
+                <h3>Cycle ingénieur en physique, SAEP, UM6P</h3>
+                <p>School of Applied and Engineering Physics, Université Mohammed VI Polytechnique, Benguerir.</p>
+                <p class="highlight">Major de la promotion inaugurale (36 élèves) ; moyenne de 17,68/20 sur S5 et S6.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2021 – 2023</div>
+              <div>
+                <h3>Classes préparatoires MPSI puis MP*</h3>
+                <p>Lycée d'Excellence de Benguerir.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="facts">
+            <div>
+              <h3>Méthodes</h3>
+              <ul>
+                <li>Liaisons fortes, Hubbard en champ moyen</li>
+                <li>Théorie des perturbations, Schrieffer–Wolff</li>
+                <li>Monte Carlo (transport, neutronique)</li>
+                <li>DFT ; GW + BSE en apprentissage</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Outils</h3>
+              <ul>
+                <li>Python (NumPy, SciPy), C++</li>
+                <li>Mathematica, R</li>
+                <li>OpenMC ; calcul sur le supercalculateur Toubkal</li>
+                <li>LaTeX ; HTML, CSS, JavaScript</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Langues</h3>
+              <ul>
+                <li>Arabe et français : langues maternelles</li>
+                <li>Anglais : courant</li>
+                <li class="muted">Notions : mandarin, swahili, japonais</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="about-body">
-        <p class="rv">
-          Étudiant au sein de la <strong>School of Applied and Engineering Physics (SAEP) de l'UM6P</strong>. Mon parcours académique est guidé par un profond intérêt pour la physique théorique et les mathématiques appliquées à la recherche fondamentale.
-        </p>
-        <p class="rv rv-d1">
-          Mes travaux se situent à l'intersection de la matière condensée, des méthodes
-          <em>ab initio</em>, et des systèmes quantiques en basse dimension. Je m'intéresse particulièrement à l'ingénierie
-          des états excitoniques et quantiques émergents dans les matériaux 2D géométriquement contraints —
-          notamment le graphène contraint sur hBN dans le cadre des superréseaux moirés.
-        </p>
-        <div class="dots rv rv-d2">
-          <div class="dot-item"><div class="dot"></div>
-            <span>Superviseur de recherche : Pr. Achehboune Mohamed (DFT ab initio, UM6P)</span></div>
-          <div class="dot-item"><div class="dot"></div>
-            <span>Langues maternelles : Arabe · Français</span></div>
-          <div class="dot-item"><div class="dot"></div>
-            <span>Langues à compétence professionnelle complète : Anglais</span></div>
-          <div class="dot-item"><div class="dot"></div>
-            <span>Langues dont j'ai les notions de base : Mandarin · Swahili · Japonais</span></div>
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="h-contact">
+      <div class="wrap section-grid">
+        <h2 id="h-contact">Contact</h2>
+        <div>
+          <p class="section-lede" style="margin-bottom:0">Pour un stage, une collaboration ou une question sur un rapport, écrivez-moi.</p>
+          <a class="contact-mail" href="mailto:abdelhamid.dakir-allah@um6p.ma">abdelhamid.dakir-allah@um6p.ma</a>
+          <div class="contact-links">
+            <a class="btn" href="https://github.com/Tartox0/" target="_blank" rel="noopener">GitHub : Tartox0</a>
+            <a class="btn" href="https://www.linkedin.com/in/abdelhamid-d-327788378" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
       </div>
-
-    </div>
-  </section>
-
-  <section id="research">
-    <div class="sh rv">
-      <span class="sn">02</span>
-      <h2 class="st">Re<span>cherche</span></h2>
-    </div>
-
-    <div class="rf rv">
-      <p class="rl">Projet long-terme · RISE-X</p>
-      <h3>Engineering emergent quantum and excitonic states in geometrically engineered 2D materials</h3>
-      <p>
-        Dans le cadre du programme RISE-X de l'UM6P, ce projet pluriannuel explore l'ingénierie des états quantiques
-        et excitoniques dans des matériaux 2D géométriquement contraints — en particulier le graphène contraint sur hBN
-        dans un cadre moiré. Le paradigme Moiré agit comme un champ magnétique synthétique (quantification de Landau
-        géométrique), localisant les porteurs et favorisant la formation d'excitons fortement liés. L'approche combine
-        tight-binding multi-couches avec corrections Hubbard mean-field, méthodes GW, et équation de Bethe-Salpeter (BSE).
-      </p>
-      <div class="r-meta">
-        <div class="r-meta-item"><span class="ml">Superviseur</span><span class="mv">Pr. Achehboune Mohamed</span></div>
-        <div class="r-meta-item"><span class="ml">Institution</span><span class="mv">UM6P · Ben Guerir, Maroc</span></div>
-        <div class="r-meta-item"><span class="ml">Méthodes</span><span class="mv">DFT · Tight-binding · GW+BSE</span></div>
-        <div class="r-meta-item"><span class="ml">Système</span><span class="mv">Graphène / hBN · Moiré</span></div>
-        <div class="r-meta-item"><span class="ml">Durée</span><span class="mv">3 ans (S6 → S10)</span></div>
-      </div>
-    </div>
-
-    <div class="stages-grid">
-      <div class="sc rv">
-        <p class="status">Stage de recherche · Été 2026</p>
-        <h4>UNamur — Tight-binding multicouches graphène ABC</h4>
-        <p class="sup">Prof. Luc Henrard</p>
-        <p>Modélisation tight-binding des empilements multicouches graphène ABC. Poursuite de l'étude analytique et computationnelle du pipeline LCAO → Wannier → GW+BSE.</p>
-        <p class="dur">6 semaines · Namur, Belgique</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="sh rv">
-      <span class="sn">03</span>
-      <h2 class="st">Pro<span>jets</span></h2>
-    </div>
-    <div class="pg">
-
-      <div class="pc rv">
-        <p class="pn">01 · Physique des plasmas</p>
-        <h3>Amortissement de Landau &amp; Équation de Vlasov</h3>
-        <p>
-          Modélisation cinétique d'un plasma collisionless : fermeture de la hiérarchie BBGKY par coupure de Vlasov,
-          dérivation de l'amortissement de Landau par prolongement analytique (Sokhotski–Plemelj, contour de Landau),
-          relation de dispersion de Bohm–Gross. Solveur numérique <code style="font-size:0.78em;color:var(--silver)">vlasov.py</code>
-          semi-lagrangien (splitting de Strang d'ordre 2, advection spectrale exacte, splines cubiques, Poisson FFT).
-          Régimes non linéaires : piégeage de particules, modes BGK, instabilité faisceau–plasma.
-        </p>
-        <div class="ptags">
-          <span class="ptag">Plasma</span>
-          <span class="ptag">Vlasov–Poisson</span>
-          <span class="ptag">Python · FFT</span>
-          <span class="ptag">Analyse complexe</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\partial_t f + v\nabla_r f = 0\)</div>
-      </div>
-
-      <div class="pc rv rv-d1">
-        <p class="pn">02 · Physique computationnelle</p>
-        <h3>Séries symboliques &amp; analyse asymptotique</h3>
-        <p>
-          Projet d'algorithmique (Mathematica) : développement de l'outil <code style="font-size:0.78em;color:var(--silver)">CustomAsymptoticProcessor</code>
-          (CAP) pour la manipulation chirurgicale de <code style="font-size:0.78em;color:var(--silver)">SeriesData</code>,
-          et la résolution du piège <code style="font-size:0.78em;color:var(--silver)">HoldAll</code>. Analyse asymptotique :
-          intégrale de Stieltjes Z(g) (troncature optimale N*≈1/g, résidu ∼e<sup>−1/g</sup>), développement de Stirling,
-          Bessel J₀(x→∞), approximation WKB. Sections parallèles : approximants de Padé et applications
-          Duffing–Schwarzschild–Van der Waals.
-        </p>
-        <div class="ptags">
-          <span class="ptag">Mathematica</span>
-          <span class="ptag">Asymptotique</span>
-          <span class="ptag">WKB · Bessel</span>
-          <span class="ptag">Padé</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\sum_n (-1)^n n!\,g^n\)</div>
-      </div>
-
-      <div class="pc rv rv-d2">
-        <p class="pn">03 · RISE-X préliminaire</p>
-        <h3>Tight-binding graphène &amp; corrections Hubbard</h3>
-        <p>
-          Implémentation multi-échelle du modèle de liaisons fortes pour le graphène monocouche, bicouche (AA/AB)
-          et tricouche ABC. Analyse des structures : anneau nodal (AA), fermions chiraux massifs par projection
-          Schrieffer–Wolff au 2<sup>e</sup> ordre (AB), dispersion cubique et bandes plates par cascade virtuelle
-          au 3<sup>e</sup> ordre (ABC). Corrections Hubbard mean-field pour rubans ZGNR (ordre antiferromagnétique
-          de bord, gap de Mott–Hubbard). Wannierisation MLWF pour justifier la métrique S = 𝕀 du système.
-        </p>
-        <div class="ptags">
-          <span class="ptag">Tight-binding</span>
-          <span class="ptag">Graphène · hBN</span>
-          <span class="ptag">Hubbard</span>
-          <span class="ptag">Python · LCAO</span>
-        </div>
-        <a href="#" class="pl">En cours →</a>
-        <div class="peq">\(H = -t\sum c_i^\dagger c_j\)</div>
-      </div>
-
-      <div class="pc rv">
-        <p class="pn">04 · Physique statistique I</p>
-        <h3>Gaz Quantiques Idéaux — Fermi vs Bose</h3>
-        <p>
-          Étude comparative analytique et numérique des gaz quantiques dans l'ensemble grand-canonique.
-          Densité d'états : boîte 3D (ρ ∝ √ε) et piège harmonique isotrope (volume du simplexe → ρ ∝ ε²).
-          Développement de Sommerfeld via Riemann ζ(2). BEC : singularité infrarouge du continuum (poids nul en ε=0),
-          modèle à deux fluides N = N₀ + N<sub>exc</sub>, lois d'échelle en Γ(s)ζ(s).
-          Numérique : inversion de Brent, quadrature adaptative, changement de variable anti-raideur, dérivation par morceaux.
-        </p>
-        <div class="ptags">
-          <span class="ptag">Fermi-Dirac</span>
-          <span class="ptag">Bose-Einstein</span>
-          <span class="ptag">Sommerfeld</span>
-          <span class="ptag">Python · SciPy</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\Gamma(s)\,\zeta(s)\)</div>
-      </div>
-
-      <div class="pc rv rv-d1">
-        <p class="pn">05 · Analyse (Maths)</p>
-        <h3>Polynômes d'Hermite &amp; Oscillateur Harmonique</h3>
-        <p>
-          Construction rigoureuse par la formule de Rodrigues, preuve de la structure polynomiale via récurrence
-          et domination en coefficient. Orthogonalité et complétude dans L²(ℝ) :
-          n intégrations par parties, TCD + inversion de Fourier (régularisation gaussienne, Fubini).
-          Quantification de l'oscillateur harmonique par troncature de Frobenius (E<sub>n</sub> = ℏω(n+½)).
-          Zéros : réalité par absurde (Sturm), confinement dans la zone classique par Cauchy–Lipschitz.
-        </p>
-        <div class="ptags">
-          <span class="ptag">Hermite</span>
-          <span class="ptag">QHO</span>
-          <span class="ptag">Analyse fonctionnelle</span>
-          <span class="ptag">Python</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(E_n = \hbar\omega(n+\tfrac{1}{2})\)</div>
-      </div>
-
-      <div class="pc rv rv-d2">
-        <p class="pn">06 · Traitement du signal</p>
-        <h3>Radar Acoustique — Super-résolution MUSIC</h3>
-        <p>
-          Simulation d'une ULA (M=10, d=λ/2) sous bruit AWGN. Beamforming : noyau de Dirichlet, critère de Rayleigh,
-          fusion spectrale irréversible à Δθ=4° &lt; 11.5°. Super-résolution
-          MUSIC : partition E<sub>s</sub>⊕E<sub>n</sub> par EVD de R<sub>xx</sub>, pseudo-spectre avec pics asymptotiquement infinis.
-          Lissage spatial (sources cohérentes). Monte Carlo 100 réalisations : RMSE vs borne de Cramér–Rao, effet de seuil
-          à −2 dB. Contraction angulaire en 1/cos(θ) validée.
-        </p>
-        <div class="ptags">
-          <span class="ptag">MUSIC</span>
-          <span class="ptag">ULA · DOA</span>
-          <span class="ptag">Cramér-Rao</span>
-          <span class="ptag">Python</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\|E_n^H a(\theta)\|^{-2}\)</div>
-      </div>
-
-      <div class="pc rv">
-        <p class="pn">07 · Physique nucléaire</p>
-        <h3>Neutronique SMR NuScale — Monte Carlo OpenMC</h3>
-        <p>
-          Simulation haute-fidélité d'un cœur SMR NuScale (37 assemblages, 160 MWth) sous OpenMC,
-          géométrie CSG exacte, sections efficaces ENDF/B-VII.1 (HDF5 natif). Protocole :
-          10<sup>6</sup> neutrons/batch, 200 batches inactifs (convergence Shannon H), 2500 actifs — 30h de calcul.
-          k<sub>eff</sub> calculé à 15 pcm de la référence MDPI (origine : format HDF5 vs ACE,
-          résonances non résolues URR). Analyse pin-by-pin 17×17 : profil en W (ligne D), autoprotection Gd₂O₃, pic thermique
-          réflecteur, six dips axiaux des grilles HTP/HMP.
-        </p>
-        <div class="ptags">
-          <span class="ptag">OpenMC</span>
-          <span class="ptag">Monte Carlo</span>
-          <span class="ptag">ENDF/B-VII.1</span>
-          <span class="ptag">CSG · NuScale</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(k_{eff} = 1.02801\)</div>
-      </div>
-
-      <div class="pc rv rv-d1">
-        <p class="pn">08 · Statistique</p>
-        <h3>Au-delà d'Arrow — Robustesse des Systèmes Électoraux</h3>
-        <p>
-          Dépassement quantitatif des théorèmes d'impossibilité d'Arrow et Gibbard–Satterthwaite.
-          Monte Carlo (R) sur trois paradigmes : Plurality, Borda, Jugement Majoritaire (médiane, inertie topologique).
-          Tests formels : binomial exact (37.6% de cycles de Condorcet en culture impartiale, p &lt; 10<sup>−16</sup>),
-          χ² de Pearson pour la manipulation Burial (OR=7.8, résistance de la médiane).
-          Modèle logit (AUC=0.82, entropie de Shannon comme catalyseur principal).
-          Validation empirique sur de larges jeux de données (PrefLib).
-        </p>
-        <div class="ptags">
-          <span class="ptag">Statistique</span>
-          <span class="ptag">Arrow · Logit</span>
-          <span class="ptag">Monte Carlo · R</span>
-          <span class="ptag">PrefLib</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\ln\tfrac{P}{1-P} = \beta_i X_i\)</div>
-      </div>
-
-      <div class="pc rv rv-d2">
-        <p class="pn">09 · Programmation C++</p>
-        <h3>Transport Monte Carlo — Dérive Électronique (BTE)</h3>
-        <p>
-          Résolution stochastique de l'équation de Boltzmann pour la dérive d'un électron en semi-conducteur.
-          Cycle vol-libre (intégration de Newton dans l'espace k) / collision.
-          Self-Scattering de Rees : taux global Γ₀ constant, temps de vol τ = −ln(r)/Γ₀.
-          Trois mécanismes : phonons acoustiques (isotropes, élastiques), phonons optiques (inélastiques, seuil ℏω<sub>op</sub>),
-          impuretés ionisées (Brooks–Herring, loi inverse analytique).
-          Moteur Mersenne Twister (mt19937, période 2<sup>19937</sup>−1). Extraction de la courbe v<sub>d</sub>(E).
-        </p>
-        <div class="ptags">
-          <span class="ptag">C++</span>
-          <span class="ptag">Monte Carlo · BTE</span>
-          <span class="ptag">Phonons · Rees</span>
-          <span class="ptag">Brooks-Herring</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\tau = -\Gamma_0^{-1}\ln r\)</div>
-      </div>
-
-      <div class="pc rv">
-        <p class="pn">10 · Mécanique des Milieux Continus</p>
-        <h3>Poutre Hyperstatique Acier — 5 Travées</h3>
-        <p>
-          Dimensionnement d'une poutre continue acier S235 (18 m, d<sub>h</sub>=4).
-          Système tridiagonal de Clapeyron 4×4 (Toeplitz par morceaux). Vérification stricte aux limites ELU (IPE 270)
-          et ELS (flèche 4.18 mm ≪ L/300) par superposition et homothétie scalaire λ=q<sub>ELS</sub>/q<sub>ELU</sub>.
-          État plan de contrainte (Mohr) : directions de tractions maximales et analyse tensorielle locale.
-          Critères Von Mises et Tresca. Validation numérique PyBar (écart Timoshenko vs Euler–Bernoulli).
-        </p>
-        <div class="ptags">
-          <span class="ptag">MMC · Clapeyron</span>
-          <span class="ptag">Von Mises · Tresca</span>
-          <span class="ptag">Mohr · ELU/ELS</span>
-          <span class="ptag">Python · PyBar</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\sqrt{\sigma_x^2 + 3\tau_{xy}^2}\)</div>
-      </div>
-
-      <div class="pc rv rv-d1">
-        <p class="pn">11 · Équations différentielles et Systèmes dynamiques</p>
-        <h3>Solutions Positives aux Équations d'Évolution</h3>
-        <p>
-          Invariance du cône ℝ<sup>d</sup><sub>+</sub> par e<sup>tA</sup> : théorème de Metzler (preuve par translation
-          spectrale A<sub>s</sub> = A + sI et TCD Taylor). Irréductibilité, connexité forte du graphe d'interaction,
-          forme normale de Frobenius. Perron–Frobenius continu : valeur propre dominante réelle simple,
-          trou spectral γ, convergence exponentielle. Théorie de Floquet (monodromie, log réel 2T-périodique).
-          Contre-exemple de Vinograd 1952 (explosion dynamique malgré une stabilité spectrale instantanée). Intégrateurs géométriques de Magnus.
-        </p>
-        <div class="ptags">
-          <span class="ptag">Metzler</span>
-          <span class="ptag">Perron-Frobenius</span>
-          <span class="ptag">Floquet · Magnus</span>
-          <span class="ptag">Mathematica</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(e^{tA} \geq 0\)</div>
-      </div>
-
-      <div class="pc rv rv-d2">
-        <p class="pn">12 · Électronique analogique</p>
-        <h3>Capteur Autonome de Niveau d'Eau</h3>
-        <p>
-          Conception matérielle avec étage collecteur commun NPN (S8050) : dérivation de la fonction de transfert
-          par les lois de Kirchhoff, adaptation d'impédance, linéarisation dynamique sur la plage de conversion (ADC).
-          Protection anti-électrolyse par alimentation pulsée asynchrone (α = T<sub>ON</sub>/T<sub>tot</sub> ≈ 1%,
-          ralentissant massivement la cinétique de corrosion).
-          Boîtier paramétrique OpenSCAD (FDM PLA, système de chicane anti-arrachement basé sur les frottements de cabestan).
-        </p>
-        <div class="ptags">
-          <span class="ptag">Arduino</span>
-          <span class="ptag">Analogique · NPN</span>
-          <span class="ptag">OpenSCAD · FDM</span>
-          <span class="ptag">Embarqué</span>
-        </div>
-        <a href="#" class="pl">Voir le rapport →</a>
-        <div class="peq">\(\alpha \approx 1\%\)</div>
-      </div>
-
-    </div>
-  </section>
-
-  
-  <section id="contact">
-    <div class="sh rv" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:4px;">
-      <span class="sn" style="font-size:3rem;color:#1a1a24;">04</span>
-      <h2 class="st">Con<span>tact</span></h2>
-    </div>
-    <div class="clinks rv" style="margin-top: 40px;">
-      <a href="mailto:abdelhamid.dakir-allah@um6p.ma" class="clink">
-        <span class="cl-label">Email</span>
-        <span class="cl-val">abdelhamid.dakir-allah@um6p.ma</span>
-      </a>
-      <a href="https://github.com/Tartox0/" target="_blank" class="clink">
-        <span class="cl-label">GitHub</span>
-        <span class="cl-val">Tartox0</span>
-      </a>
-      <a href="https://www.linkedin.com/in/abdelhamid-d-327788378" target="_blank" class="clink">
-        <span class="cl-label">LinkedIn</span>
-        <span class="cl-val">Abdelhamid Dakir-Allah</span>
-      </a>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <span class="fn">Abdelhamid DAKIR-ALLAH — UM6P SAEP, 2026</span>
-    <span class="feq">\(H|\psi\rangle = E|\psi\rangle\)</span>
+    <div class="wrap">
+      <span>Abdelhamid Dakir-Allah, SAEP, UM6P</span>
+      <span>Mis à jour en novembre 2026</span>
+    </div>
   </footer>
 
   <script>
-    /* ── Canvas: floating physics symbols ── */
-    const canvas = document.getElementById('bg-canvas');
-    const ctx    = canvas.getContext('2d');
-    const SYMS   = ['∂','∇','∫','ψ','ℏ','Σ','φ','γ','λ','ω','ρ','Ψ','Δ','Γ','∈','⊗','⟨','⟩','σ','μ','∞','⊕'];
+  (() => {
+    /* ── Header border on scroll ───────────────────── */
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    function resize() {
-      canvas.width  = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    function makeParticle(randomY) {
-      return {
-        x:    Math.random() * canvas.width,
-        y:    randomY ? Math.random() * canvas.height : canvas.height + 40,
-        char: SYMS[Math.floor(Math.random() * SYMS.length)],
-        sz:   Math.random() * 24 + 10,
-        op:   Math.random() * 0.052 + 0.012,
-        vx:   (Math.random() - 0.5) * 0.22,
-        vy:   -(Math.random() * 0.18 + 0.04),
-        rot:  Math.random() * Math.PI * 2,
-        vr:   (Math.random() - 0.5) * 0.001,
-        life: 0,
-        max:  Math.random() * 700 + 350
-      };
-    }
-
-    const P = Array.from({length: 52}, () => makeParticle(true));
-
-    function tick() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      P.forEach((p, i) => {
-        p.x   += p.vx;
-        p.y   += p.vy;
-        p.rot += p.vr;
-        p.life++;
-        if (p.life > p.max || p.y < -60) P[i] = makeParticle(false);
-
-        const fade = p.life < 60  ? p.life / 60
-                   : p.life > p.max - 60 ? (p.max - p.life) / 60 : 1;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.font = `${p.sz}px 'JetBrains Mono', monospace`;
-        ctx.fillStyle = `rgba(196,148,86,${p.op * fade})`;
-        ctx.fillText(p.char, 0, 0);
-        ctx.restore();
+    /* ── Current section in nav ────────────────────── */
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+        navLinks.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
       });
-      requestAnimationFrame(tick);
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+    /* ── Project filters ───────────────────────────── */
+    const chips = [...document.querySelectorAll('.chip')];
+    const items = [...document.querySelectorAll('.projects > li')];
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      items.forEach(li => { li.hidden = f !== 'all' && li.dataset.cat !== f; });
+      syncToggle();
+    }));
+
+    const toggleBtn = document.getElementById('toggle-all');
+    const details = items.map(li => li.querySelector('details'));
+    const visibleDetails = () => details.filter(d => !d.parentElement.hidden);
+    function syncToggle() {
+      const allOpen = visibleDetails().every(d => d.open);
+      toggleBtn.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
     }
+    toggleBtn.addEventListener('click', () => {
+      const open = !visibleDetails().every(d => d.open);
+      visibleDetails().forEach(d => { d.open = open; });
+      syncToggle();
+    });
+    details.forEach(d => d.addEventListener('toggle', syncToggle));
 
-    resize();
-    tick();
-    window.addEventListener('resize', resize);
+    /* ── Band structure of ABC-stacked N-layer graphene ─────────────
+       Continuum nearest-neighbour model around K, cut along k_x (k_y = 0),
+       so the 2N × 2N Hamiltonian is real symmetric:
+         intralayer  A_l – B_l      : ħv k
+         interlayer  B_l – A_{l+1}  : γ1   (ABC dimers)
+         on-site     layer l        : U (l/(N−1) − 1/2)                     */
+    const G0 = 3.16, G1 = 0.38, A_LAT = 2.46;          // eV, eV, Å
+    const HV = Math.sqrt(3) / 2 * A_LAT * G0;          // ħv ≈ 6.73 eV·Å
+    const KMAX = 0.09, EMAX = 0.6, NK = 361;
 
-    /* ── Nav: transparent → solid on scroll ── */
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 55);
-    }, {passive: true});
-
-    /* ── Scroll reveal with IntersectionObserver ── */
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('on'), i * 90);
-          io.unobserve(e.target);
+    function eigSym(a, n) {                            // cyclic Jacobi, in place
+      for (let sweep = 0; sweep < 60; sweep++) {
+        let off = 0;
+        for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += a[p][q] * a[p][q];
+        if (off < 1e-20) break;
+        for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+          const apq = a[p][q];
+          if (Math.abs(apq) < 1e-15) continue;
+          const th = (a[q][q] - a[p][p]) / (2 * apq);
+          const t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+          const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+          for (let k = 0; k < n; k++) {
+            const akp = a[k][p], akq = a[k][q];
+            a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq;
+          }
+          for (let k = 0; k < n; k++) {
+            const apk = a[p][k], aqk = a[q][k];
+            a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk;
+          }
         }
-      });
-    }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+      }
+      const ev = new Array(n);
+      for (let i = 0; i < n; i++) ev[i] = a[i][i];
+      return ev.sort((x, y) => x - y);
+    }
 
-    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    function hamiltonian(N, U, k) {
+      const n = 2 * N, H = Array.from({ length: n }, () => new Float64Array(n));
+      for (let l = 0; l < N; l++) {
+        const a = 2 * l, b = a + 1, u = N > 1 ? U * (l / (N - 1) - 0.5) : 0;
+        H[a][a] = u; H[b][b] = u;
+        H[a][b] = H[b][a] = HV * k;
+        if (l < N - 1) H[b][a + 2] = H[a + 2][b] = G1;
+      }
+      return H;
+    }
 
+    function computeBands(N, U) {
+      const ks = new Float64Array(NK), E = [];
+      for (let i = 0; i < NK; i++) {
+        const k = -KMAX + 2 * KMAX * i / (NK - 1);
+        ks[i] = k;
+        E.push(eigSym(hamiltonian(N, U, k), 2 * N));
+      }
+      return { ks, E };
+    }
+
+    const canvas = document.getElementById('band-canvas');
+    const ctx = canvas.getContext('2d');
+    const nIn = document.getElementById('n-layers'), uIn = document.getElementById('u-bias');
+    const nOut = document.getElementById('n-out'), uOut = document.getElementById('u-out');
+    const rFlat = document.getElementById('r-flat'), rGap = document.getElementById('r-gap');
+    const fmt = (x, d = 2) => x.toFixed(d).replace('.', ',').replace('-', '−');
+    let data = null;
+
+    function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+    function draw() {
+      if (!data) return;
+      const dpr = window.devicePixelRatio || 1;
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const ink2 = css('--ink-2'), ink3 = css('--ink-3'), rule = css('--rule'), accent = css('--accent');
+      const m = { l: 58, r: 10, t: 10, b: 38 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const X = k => m.l + (k + KMAX) / (2 * KMAX) * pw;
+      const Y = e => m.t + (EMAX - e) / (2 * EMAX) * ph;
+
+      ctx.font = `12px ${css('--sans')}`;
+      ctx.lineWidth = 1;
+
+      // grid + ticks
+      ctx.strokeStyle = rule; ctx.fillStyle = ink3;
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      for (let e = -0.6; e <= 0.601; e += 0.2) {
+        const y = Math.round(Y(e)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(W - m.r, y); ctx.stroke();
+        ctx.fillText(fmt(e, 1), m.l - 8, y);
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (let k = -0.08; k <= 0.0801; k += 0.04) {
+        const x = Math.round(X(k)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke();
+        ctx.fillText(Math.abs(k) < 1e-9 ? 'K' : fmt(k, 2), x, m.t + ph + 7);
+      }
+      // axis titles
+      ctx.fillStyle = ink2;
+      ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+      ctx.fillText('k − K (Å⁻¹)', W - m.r, H - 1);
+      ctx.save();
+      ctx.translate(12, m.t + ph / 2); ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('E (eV)', 0, 0);
+      ctx.restore();
+
+      // bands
+      ctx.save();
+      ctx.beginPath(); ctx.rect(m.l, m.t, pw, ph); ctx.clip();
+      const N = data.N, nb = 2 * N;
+      ctx.lineJoin = 'round';
+      for (let b = 0; b < nb; b++) {
+        const low = b === N - 1 || b === N;
+        ctx.strokeStyle = low ? accent : ink3;
+        ctx.lineWidth = low ? 2.4 : 1.2;
+        ctx.globalAlpha = low ? 1 : 0.8;
+        ctx.beginPath();
+        for (let i = 0; i < NK; i++) {
+          const x = X(data.ks[i]), y = Y(data.E[i][b]);
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+
+    function update() {
+      const N = +nIn.value, U = +uIn.value / 1000;
+      const { ks, E } = computeBands(N, U);
+      data = { N, ks, E };
+      nOut.textContent = 'N = ' + N;
+      uOut.textContent = uIn.value + ' meV';
+
+      // readouts
+      let gap = Infinity;
+      for (let i = 0; i < NK; i++) gap = Math.min(gap, E[i][N] - E[i][N - 1]);
+      const flat = eigSym(hamiltonian(N, U, 0.02), 2 * N)[N];
+      rFlat.textContent = Math.round(flat * 1000) + ' meV';
+      rGap.textContent = gap < 5e-4 ? 'aucun' : Math.round(gap * 1000) + ' meV';
+      draw();
+    }
+
+    let intro = null;
+    const stopIntro = () => { if (intro) { clearInterval(intro); intro = null; } };
+    nIn.addEventListener('input', () => { stopIntro(); update(); });
+    uIn.addEventListener('input', () => { stopIntro(); update(); });
+    new ResizeObserver(draw).observe(canvas);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+    document.fonts && document.fonts.ready.then(draw);
+
+    // One orchestrated moment: on load, step N from 1 to 3 to show what the figure does.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      update();
+    } else {
+      nIn.value = 1; update();
+      intro = setInterval(() => {
+        if (+nIn.value >= 3) return stopIntro();
+        nIn.value = +nIn.value + 1; update();
+      }, 650);
+    }
+  })();
   </script>
-
 </body>
 </html>
