@@ -6,283 +6,288 @@
   <title>Abdelhamid Dakir-Allah · Physique de la matière condensée</title>
   <meta name="description" content="Abdelhamid Dakir-Allah, élève ingénieur en physique à la SAEP (UM6P). Graphène rhomboédrique multicouche, liaisons fortes, magnétisme de Hubbard en champ moyen.">
   <meta property="og:title" content="Abdelhamid Dakir-Allah">
-  <meta property="og:description" content="Physique de la matière condensée : graphène rhomboédrique, liaisons fortes, Hubbard. SAEP, UM6P.">
-  <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15171B" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%232A3FD1' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%232A3FD1'/%3E%3C/svg%3E">
+  <meta property="og:description" content="Physique de la matière condensée : graphène rhomboédrique, liaisons fortes, magnétisme. SAEP, UM6P.">
+  <meta name="theme-color" content="#F4F5F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161A" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='none' stroke='%232A3FD1' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C8323C'/%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Computer Modern : la police de LaTeX, cohérente avec les équations KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Serif/cmun-serif.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Sans/cmun-sans.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/font/Typewriter/cmun-typewriter.css">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-    onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <style>
     :root {
-      --paper:   #F5F6F3;
-      --paper-2: #ECEEE9;
-      --ink:     #14171C;
-      --ink-2:   #4A515C;
-      --ink-3:   #767D88;
-      --rule:    #D8DBD4;
-      --accent:  #2A3FD1;
-      --accent-soft: rgba(42, 63, 209, 0.08);
+      --paper:    #F4F5F1;
+      --paper-2:  #EAECE6;
+      --ink:      #15171B;
+      --ink-2:    #464C56;
+      --ink-3:    #757B85;
+      --rule:     #D6D9D2;
+      --accent:   #2A3FD1;
+      --accent-2: #C8323C;
+      --accent-soft: rgba(42, 63, 209, 0.09);
+      --grid:     rgba(42, 63, 209, 0.055);
 
-      --serif: 'STIX Two Text', 'Times New Roman', serif;
-      --sans:  'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Computer Modern Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif;
+      --sans:  'Computer Modern Sans', 'CMU Sans Serif', 'Helvetica Neue', Arial, sans-serif;
+      --tt:    'Computer Modern Typewriter', 'CMU Typewriter Text', ui-monospace, monospace;
 
-      --wrap:   1160px;
+      --wrap:   1180px;
       --gutter: clamp(20px, 5vw, 56px);
       --header: 60px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --paper:   #15171B;
-        --paper-2: #1B1E23;
-        --ink:     #E8E9E5;
-        --ink-2:   #AEB3BB;
-        --ink-3:   #7F858F;
-        --rule:    #2B2F36;
-        --accent:  #8F9CFF;
-        --accent-soft: rgba(143, 156, 255, 0.10);
+        --paper:    #14161A;
+        --paper-2:  #1B1E23;
+        --ink:      #E7E8E3;
+        --ink-2:    #AEB3BA;
+        --ink-3:    #7E848D;
+        --rule:     #2B2F36;
+        --accent:   #8F9CFF;
+        --accent-2: #FF7D7D;
+        --accent-soft: rgba(143, 156, 255, 0.11);
+        --grid:     rgba(143, 156, 255, 0.045);
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); }
+    html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 12px); }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 400 1.125rem/1.62 var(--serif);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 400 1.1875rem/1.58 var(--serif);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
-    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    h1, h2, h3, p, ul, ol, figure { margin: 0; }
     ul, ol { padding: 0; list-style: none; }
+    b, strong { font-weight: bold; }
     a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
     a:hover { text-decoration-thickness: 2px; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     ::selection { background: var(--accent); color: var(--paper); }
-    code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.86em; }
+    code { font-family: var(--tt); font-size: 0.95em; }
+    .m { font-family: KaTeX_Math, var(--serif); font-style: italic; }
+    sub, sup { line-height: 0; }
 
     .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-    .sans { font-family: var(--sans); }
-
     .skip {
       position: absolute; left: 12px; top: -48px; z-index: 50;
       background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px;
-      font: 500 0.9rem var(--sans); text-decoration: none;
+      font: 1rem var(--sans); text-decoration: none;
     }
     .skip:focus { top: 12px; }
 
-    /* Header */
+    /* ── Header ─────────────────────────────────────── */
     .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: color-mix(in srgb, var(--paper) 90%, transparent);
-      backdrop-filter: saturate(1.4) blur(10px);
-      -webkit-backdrop-filter: saturate(1.4) blur(10px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px);
+      border-bottom: 1px solid transparent; transition: border-color 0.2s;
     }
     .site-header.is-scrolled { border-bottom-color: var(--rule); }
-    .site-header .wrap {
-      height: var(--header);
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    }
-    .brand {
-      font: 600 1.05rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap;
-    }
-    .nav { display: flex; gap: 4px; font-family: var(--sans); font-size: 0.93rem; overflow-x: auto; scrollbar-width: none; }
+    .site-header .wrap { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font: bold 1.08rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .nav { display: flex; gap: 2px; font: 1rem var(--sans); overflow-x: auto; scrollbar-width: none; }
     .nav::-webkit-scrollbar { display: none; }
-    .nav a {
-      color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap;
-    }
+    .nav a { color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
     .nav a:hover { color: var(--ink); background: var(--paper-2); }
     .nav a[aria-current="true"] { color: var(--ink); }
 
-    /* Hero */
-    .hero { padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 9vw, 112px); }
-    .hero .wrap {
-      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: clamp(40px, 6vw, 80px); align-items: center;
+    /* ── Hero with moiré ────────────────────────────── */
+    .hero { position: relative; overflow: hidden; min-height: min(86vh, 800px); display: grid; align-items: center; padding: 56px 0 120px; }
+    #moire {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 64%);
+              mask-image: linear-gradient(90deg, transparent 24%, #000 64%);
+      cursor: grab; touch-action: pan-y;
     }
-    .hero h1 {
-      font-weight: 600; font-size: clamp(2.75rem, 6.4vw, 4.9rem);
-      line-height: 1.0; letter-spacing: -0.018em; margin-bottom: 0.45em;
+    #moire.is-dragging { cursor: grabbing; }
+    .hero .wrap { position: relative; width: 100%; pointer-events: none; }
+    .hero-text { max-width: 540px; pointer-events: auto; }
+    .hero h1 { font-weight: bold; font-size: clamp(2.9rem, 6.6vw, 5.3rem); line-height: 0.98; letter-spacing: -0.012em; margin-bottom: 0.42em; }
+    .hero .intro { font-size: clamp(1.2rem, 1.7vw, 1.36rem); line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
+    .hero .intro b { color: var(--ink); }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+
+    .moire-ctl {
+      position: absolute; right: var(--gutter); bottom: 28px; width: 290px; z-index: 2;
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px;
+      font: 0.93rem/1.4 var(--sans); color: var(--ink-2);
     }
-    .hero .intro { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 36ch; }
-    .hero .intro strong { color: var(--ink); font-weight: 500; }
-    .hero-links {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; font-family: var(--sans); font-size: 0.95rem;
-    }
+    .moire-ctl .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .moire-ctl output { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .moire-ctl input { width: 100%; margin: 8px 0 4px; }
+    .moire-ctl .hint { font-size: 0.85rem; color: var(--ink-3); }
+
+    /* ── Buttons, chips, ranges ─────────────────────── */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: 8px; text-decoration: none;
-      border: 1px solid var(--rule); color: var(--ink); background: transparent;
-      font: 500 0.95rem var(--sans); cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
+      border: 1px solid var(--rule); color: var(--ink); background: var(--paper);
+      font: 1rem var(--sans); text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s;
     }
     .btn:hover { background: var(--paper-2); border-color: var(--ink-3); text-decoration: none; }
     .btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
     .btn-primary:hover { background: var(--ink); opacity: 0.88; }
     .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-sm { padding: 6px 12px; font-size: 0.92rem; }
 
-    /* Band figure */
-    .band {
-      border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2);
-      padding: clamp(14px, 2vw, 22px);
-    }
-    .band-plot { position: relative; }
-    .band canvas { display: block; width: 100%; aspect-ratio: 5 / 4; }
-    .band-controls {
-      display: grid; grid-template-columns: auto minmax(0, 1fr) 4.6em; align-items: center;
-      gap: 10px 14px; margin-top: 14px; font-family: var(--sans); font-size: 0.9rem; color: var(--ink-2);
-    }
-    .band-controls output { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; font-weight: 500; }
-    .band input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
-    .band-readout {
-      display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; padding-top: 12px;
-      border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2);
-      font-variant-numeric: tabular-nums;
-    }
-    .band-readout b { color: var(--ink); font-weight: 600; }
-    .band figcaption { margin-top: 12px; font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
-
-    /* Sections */
-    .section { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--rule); }
-    .section-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
-    .section h2 {
-      font-weight: 600; font-size: 1.65rem; line-height: 1.2; letter-spacing: -0.01em;
-      position: sticky; top: calc(var(--header) + 28px); align-self: start;
-    }
-    .section-lede { color: var(--ink-2); max-width: 62ch; margin-bottom: 28px; }
-
-    /* Timeline entries (research, education) */
-    .entries > li {
-      display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px;
-      padding: 28px 0; border-top: 1px solid var(--rule);
-    }
-    .entries > li:first-child { border-top: 0; padding-top: 0; }
-    .when {
-      font: 500 0.9rem/1.5 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 0.25em;
-    }
-    .status {
-      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 500;
-    }
-    .entries h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px; letter-spacing: -0.005em; }
-    .entries p { color: var(--ink-2); max-width: 64ch; }
-    .entries p + p { margin-top: 10px; }
-    .meta { margin-top: 12px; font: 400 0.9rem/1.5 var(--sans); color: var(--ink-3); }
-    .meta span + span::before { content: "/"; margin: 0 8px; color: var(--rule); }
-    .highlight { color: var(--ink); }
-
-    /* Projects */
-    .toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 8px; font-family: var(--sans);
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      font: 500 0.88rem var(--sans); color: var(--ink-2); background: transparent;
-      border: 1px solid var(--rule); border-radius: 999px; padding: 6px 13px; cursor: pointer;
+      font: 0.95rem var(--sans); color: var(--ink-2); background: var(--paper);
+      border: 1px solid var(--rule); border-radius: 999px; padding: 5px 13px; cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
     .chip:hover { color: var(--ink); border-color: var(--ink-3); }
     .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .chip .n { opacity: 0.6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+    .chip .n { opacity: 0.6; margin-left: 5px; font-variant-numeric: tabular-nums; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    input[type="range"] { accent-color: var(--accent); }
+
+    /* ── Sections ───────────────────────────────────── */
+    .section { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--rule); }
+    .section-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+    .section h2 { font-weight: bold; font-size: 1.75rem; line-height: 1.2; position: sticky; top: calc(var(--header) + 28px); align-self: start; }
+    .section-lede { color: var(--ink-2); max-width: 62ch; margin-bottom: 26px; }
+
+    .entries > li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 28px; padding: 28px 0; border-top: 1px solid var(--rule); }
+    .entries > li:first-child { border-top: 0; padding-top: 0; }
+    .when { font: 0.98rem/1.5 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 0.2em; }
+    .status { display: inline-block; margin-top: 6px; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; }
+    .entries h3 { font-size: 1.3rem; font-weight: bold; line-height: 1.3; margin-bottom: 8px; }
+    .entries p { color: var(--ink-2); max-width: 64ch; }
+    .entries p + p { margin-top: 10px; }
+    .meta { margin-top: 12px; font: 0.95rem/1.5 var(--sans); color: var(--ink-3); }
+    .meta span + span::before { content: "/"; margin: 0 8px; color: var(--rule); }
+
+    /* ── Brouillons (graph-paper labs) ──────────────── */
+    .lab {
+      padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--rule);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px; background-position: -1px -1px;
+    }
+    .lab-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .lab.flip .lab-text { order: 2; }
+    .lab h2 { font-weight: bold; font-size: clamp(1.7rem, 2.6vw, 2.15rem); line-height: 1.15; margin-bottom: 14px; }
+    .lab-text > p { color: var(--ink-2); max-width: 46ch; }
+    .lab-text .ctrl-block { margin-top: 26px; }
+
+    .plate { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: clamp(14px, 2vw, 22px); }
+    .plate canvas { display: block; width: 100%; }
+    .plate figcaption, .cap { margin-top: 12px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+    .plate figcaption b, .cap b { color: var(--ink); }
+
+    .controls {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) 5.2em; align-items: center;
+      gap: 10px 14px; margin-top: 14px; font: 0.95rem var(--sans); color: var(--ink-2);
+    }
+    .controls output { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+    .controls input[type="range"] { width: 100%; margin: 0; }
+    .controls input:disabled { opacity: 0.35; }
+    .readout {
+      display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--rule); font: 0.95rem/1.5 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums;
+    }
+    .readout b { color: var(--ink); font-weight: bold; }
+
+    /* Interactive equations */
+    .eqn { margin: 26px 0 4px; }
+    .eqn .katex-display { margin: 0.2em 0; text-align: left; overflow-x: auto; overflow-y: hidden; padding: 4px 2px; }
+    .eqn .katex-display > .katex { text-align: left; font-size: 1.28em; }
+    .eqn-wide .katex-display > .katex { font-size: 1.5em; }
+    .eqn .katex { transition: color 0.2s; }
+    .eqn.is-active .katex { color: var(--ink-3); }
+    .eqn .term {
+      cursor: help; border-radius: 4px; padding: 0 1px;
+      box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 35%, transparent);
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .eqn .term:focus-visible { outline-offset: 2px; }
+    .eqn .term.is-on { color: var(--accent); background: var(--accent-soft); box-shadow: none; }
+    .eqn-note { display: block; margin-top: 10px; font-size: 1.02rem; color: var(--ink-2); min-height: 3.1em; max-width: 58ch; }
+    .eqn-note b { color: var(--ink); }
+
+    /* ── Projects ───────────────────────────────────── */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .link-btn {
-      font: 500 0.88rem var(--sans); color: var(--ink-2); background: none; border: 0; padding: 6px 2px;
-      cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--rule);
+      font: 0.95rem var(--sans); color: var(--ink-2); background: none; border: 0; padding: 6px 2px; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--rule);
     }
     .link-btn:hover { color: var(--ink); text-decoration-color: currentColor; }
-
     .projects > li { border-bottom: 1px solid var(--rule); }
     .projects > li[hidden] { display: none; }
     .projects summary {
       list-style: none; cursor: pointer;
-      display: grid; grid-template-columns: minmax(0, 1fr) 11rem 20px; gap: 20px; align-items: baseline;
-      padding: 22px 12px 22px 0; margin: 0 -12px 0 0;
-      border-radius: 6px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 12rem 18px; gap: 20px; align-items: baseline; padding: 22px 0;
     }
     .projects summary::-webkit-details-marker { display: none; }
     .projects summary:hover h3 { color: var(--accent); }
-    .projects h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.3; transition: color 0.15s; }
-    .projects .lede { color: var(--ink-2); font-size: 1.02rem; margin-top: 4px; max-width: 62ch; }
-    .projects .domain { font: 400 0.88rem/1.4 var(--sans); color: var(--ink-3); text-align: right; }
+    .projects h3 { font-size: 1.22rem; font-weight: bold; line-height: 1.3; transition: color 0.15s; }
+    .projects .lede { color: var(--ink-2); font-size: 1.06rem; margin-top: 4px; max-width: 62ch; }
+    .projects .domain { font: 0.95rem/1.4 var(--sans); color: var(--ink-3); text-align: right; }
     .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform 0.2s ease; align-self: start; margin-top: 0.3em; }
     details[open] .chev { transform: rotate(180deg); }
-    @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
-
-    .panel {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px;
-      padding: 0 0 28px;
-    }
+    .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; padding: 0 0 28px; }
     .panel ul { display: grid; gap: 8px; max-width: 66ch; }
-    .panel li { position: relative; padding-left: 18px; color: var(--ink-2); font-size: 1.02rem; }
-    .panel li::before {
-      content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 1px; background: var(--ink-3);
-    }
-    .panel .eq {
-      align-self: start; padding: 10px 16px; border-radius: 8px; background: var(--paper-2);
-      color: var(--ink); font-size: 1.05rem; white-space: nowrap;
-    }
-    .panel-foot {
-      grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
-      font: 400 0.9rem var(--sans); color: var(--ink-3);
-    }
-    .panel-foot a { font-weight: 500; }
+    .panel li { position: relative; padding-left: 18px; color: var(--ink-2); font-size: 1.06rem; }
+    .panel li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 7px; height: 1px; background: var(--ink-3); }
+    .panel .eq { align-self: start; padding: 10px 16px; border-radius: 8px; background: var(--paper-2); color: var(--ink); font-size: 1.1rem; white-space: nowrap; }
+    .panel-foot { grid-column: 1 / -1; font: 0.95rem var(--sans); color: var(--ink-3); }
 
-    /* Education / skills */
+    /* ── Parcours ───────────────────────────────────── */
     .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--rule); }
-    .facts h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; }
-    .facts ul { display: grid; gap: 4px; color: var(--ink-2); font-size: 1rem; }
+    .facts h3 { font-size: 1.12rem; font-weight: bold; margin-bottom: 10px; }
+    .facts ul { display: grid; gap: 4px; color: var(--ink-2); font-size: 1.04rem; }
     .facts .muted { color: var(--ink-3); }
 
-    /* Contact */
-    .contact-mail {
-      display: inline-block; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 500; letter-spacing: -0.01em;
-      word-break: break-word; margin: 6px 0 24px;
-    }
+    .contact-mail { display: inline-block; font-size: clamp(1.4rem, 3vw, 2.1rem); word-break: break-word; margin: 6px 0 24px; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font: 400 0.88rem var(--sans); color: var(--ink-3); }
+    footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font: 0.95rem var(--sans); color: var(--ink-3); }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-    /* Responsive */
+    @media (prefers-reduced-motion: reduce) {
+      .chev, .eqn .katex, .eqn .term { transition: none; }
+    }
+
+    /* ── Responsive ─────────────────────────────────── */
     @media (max-width: 960px) {
-      .hero .wrap { grid-template-columns: 1fr; }
-      .hero .intro { max-width: 46ch; }
-      .section-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 0; padding: 40px 0 400px; align-items: start; }
+      #moire { -webkit-mask-image: linear-gradient(180deg, transparent 42%, #000 72%); mask-image: linear-gradient(180deg, transparent 42%, #000 72%); }
+      .moire-ctl { left: var(--gutter); right: var(--gutter); width: auto; bottom: 20px; }
+      .section-grid, .lab-grid { grid-template-columns: 1fr; }
+      .lab.flip .lab-text { order: 0; }
       .section h2 { position: static; }
       .facts { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
-      body { font-size: 1.0625rem; }
-      .brand { font-size: 0.98rem; }
-      .nav { font-size: 0.88rem; }
-      .nav a { padding: 6px 7px; }
+      body { font-size: 1.125rem; }
       .entries > li { grid-template-columns: 1fr; gap: 4px; }
-      .projects summary { grid-template-columns: minmax(0, 1fr) 20px; }
+      .projects summary { grid-template-columns: minmax(0, 1fr) 18px; }
       .projects .domain { grid-column: 1; grid-row: 2; text-align: left; margin-top: -10px; }
       .chev { grid-column: 2; grid-row: 1; }
       .panel { grid-template-columns: 1fr; }
       .facts { grid-template-columns: 1fr; }
-      .band-controls { grid-template-columns: 1fr 4em; }
-      .band-controls label { grid-column: 1 / -1; margin-bottom: -6px; }
+      .controls { grid-template-columns: 1fr 5em; }
+      .controls label { grid-column: 1 / -1; margin-bottom: -6px; }
+      .eqn .katex-display > .katex, .eqn-wide .katex-display > .katex { font-size: 1.08em; }
     }
     @media (max-width: 440px) {
       .brand { display: none; }
       .nav { margin-left: -8px; }
     }
     @media print {
-      .site-header, .band-controls, .toolbar, .skip { display: none; }
+      .site-header, .controls, .toolbar, .skip, .moire-ctl, .lab { display: none; }
       details > *:not(summary) { display: block !important; }
-      .section { border: 0; padding: 24px 0; }
     }
   </style>
 </head>
@@ -302,12 +307,15 @@
   </header>
 
   <main id="contenu">
+
+    <!-- ═══ HERO ═══ -->
     <section class="hero" aria-labelledby="nom">
+      <canvas id="moire" aria-hidden="true"></canvas>
       <div class="wrap">
-        <div>
+        <div class="hero-text">
           <h1 id="nom">Abdelhamid<br>Dakir-Allah</h1>
           <p class="intro">
-            Élève ingénieur en physique à la <strong>SAEP de l'UM6P</strong> (Benguerir, Maroc).
+            Élève ingénieur en physique à la <b>SAEP de l'UM6P</b> (Benguerir, Maroc).
             Je travaille en matière condensée théorique sur le graphène rhomboédrique multicouche,
             les modèles de liaisons fortes et le magnétisme de Hubbard en champ moyen.
           </p>
@@ -320,33 +328,16 @@
             <a class="btn" href="https://www.linkedin.com/in/abdelhamid-d-327788378" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-
-        <figure class="band" aria-labelledby="band-caption">
-          <div class="band-plot">
-            <canvas id="band-canvas" role="img" aria-label="Structure de bandes du graphène ABC près du point K, calculée en direct."></canvas>
-          </div>
-          <div class="band-controls">
-            <label for="n-layers">Nombre de couches</label>
-            <input id="n-layers" type="range" min="1" max="8" step="1" value="3">
-            <output for="n-layers" id="n-out">N = 3</output>
-
-            <label for="u-bias">Potentiel entre couches extrêmes</label>
-            <input id="u-bias" type="range" min="0" max="150" step="5" value="0">
-            <output for="u-bias" id="u-out">0 meV</output>
-          </div>
-          <div class="band-readout" aria-live="polite">
-            <span>Bande basse à |k − K| = 0,02 Å⁻¹ : <b id="r-flat">–</b></span>
-            <span>Gap : <b id="r-gap">–</b></span>
-          </div>
-          <figcaption id="band-caption">
-            Bandes du graphène ABC à N couches près du point K (liaisons fortes, γ₀ = 3,16 eV, γ₁ = 0,38 eV).
-            Quand N augmente, les deux bandes centrales s'aplatissent (E ∝ k<sup>N</sup>) ; un potentiel entre couches ouvre un gap.
-          </figcaption>
-        </figure>
+      </div>
+      <div class="moire-ctl">
+        <div class="row"><label for="theta">Bicouche de graphène torsadée</label></div>
+        <input id="theta" type="range" min="0.5" max="10" step="0.1" value="2.6">
+        <div class="row"><output id="theta-out" for="theta">θ = 2,6°</output><output id="moire-L">L ≈ 5,4 nm</output></div>
+        <p class="hint" id="moire-hint">Glissez sur le réseau pour tourner une couche.</p>
       </div>
     </section>
 
-    <!-- RECHERCHE -->
+    <!-- ═══ RECHERCHE ═══ -->
     <section class="section" id="recherche" aria-labelledby="h-recherche">
       <div class="wrap section-grid">
         <h2 id="h-recherche">Recherche</h2>
@@ -355,7 +346,7 @@
             <li>
               <div class="when">2026<br><span class="status">En préparation</span></div>
               <div>
-                <h3>Article pour Physical Review B : magnétisme du graphène rhomboédrique ABC</h3>
+                <h3>Article : magnétisme du graphène rhomboédrique ABC</h3>
                 <p>Structure de bandes du graphène ABC multicouche, transition vers l'état antiferromagnétique de couche (layer-antiferromagnetic) et températures critiques associées.</p>
                 <p class="meta"><span>Avec M. Achehboune (UM6P) et L. Henrard (UNamur)</span></p>
               </div>
@@ -372,8 +363,8 @@
               <div class="when">2026 – 2028<br><span class="status">En cours</span></div>
               <div>
                 <h3>Projet RISE-X : états quantiques et excitoniques dans les matériaux 2D</h3>
-                <p>Ingénierie géométrique (empilement, torsion, contrainte) des états électroniques dans les matériaux 2D, en particulier le graphène sur hBN en configuration moiré. Solveurs de liaisons fortes auto-cohérents en Python, avec une extension prévue vers les fonctions de Wannier puis GW + BSE pour les excitons.</p>
-                <p class="highlight">Classé premier des projets étudiants de la SAEP ; présenté en conférence plénière à la semaine d'intégration de l'UM6P (septembre 2026).</p>
+                <p>Ingénierie géométrique (empilement, torsion, contrainte) des états électroniques dans les matériaux 2D, en particulier le graphène sur hBN en configuration moiré. Solveurs de liaisons fortes auto-cohérents écrits en Python.</p>
+                <p>Présenté en conférence plénière à la semaine d'intégration de l'UM6P (septembre 2026).</p>
                 <p class="meta"><span>Encadrant : Pr. Mohamed Achehboune</span><span>Programme pluriannuel, S6 à S10</span></p>
               </div>
             </li>
@@ -381,7 +372,7 @@
               <div class="when">Automne 2026<br><span class="status">En cours</span></div>
               <div>
                 <h3>Diffusion anormale et apprentissage automatique (AnDi Challenge)</h3>
-                <p>Identifier le modèle de diffusion (FBM, CTRW, LW, ATTM, SBM) à partir d'une trajectoire. Première étape : distinguer FBM et SBM en 1D sur données simulées, puis passer à l'apprentissage informé par la physique. Article visé : Physical Review E.</p>
+                <p>Identifier le modèle de diffusion (FBM, CTRW, LW, ATTM, SBM) à partir d'une trajectoire. Première étape : distinguer FBM et SBM en 1D sur données simulées, puis passer à l'apprentissage informé par la physique.</p>
                 <p class="meta"><span>Projet en binôme</span><span>Encadrants : Pr. Rhanbouri et Pr. Hicham</span></p>
               </div>
             </li>
@@ -390,26 +381,136 @@
       </div>
     </section>
 
-    <!-- PROJETS -->
+    <!-- ═══ BROUILLON 1 : BANDES ABC ═══ -->
+    <section class="lab" id="bandes" aria-labelledby="h-bandes">
+      <div class="wrap lab-grid">
+        <div class="lab-text">
+          <h2 id="h-bandes">Bandes plates du graphène ABC</h2>
+          <p>Le hamiltonien que j'utilise pour le graphène rhomboédrique. Survolez ou touchez un terme pour voir son rôle, puis changez le nombre de couches dans la figure.</p>
+          <figure class="eqn">
+            <div class="eqn-math">\[\begin{aligned}
+              H ={}& \htmlClass{term-g0}{-\gamma_0 \sum_{\ell}\sum_{\langle ij\rangle,\sigma} c^{\dagger}_{\ell i\sigma}\, c_{\ell j\sigma}} \\
+              & \htmlClass{term-g1}{-\,\gamma_1 \sum_{\ell,\sigma} \big(b^{\dagger}_{\ell\sigma}\, a_{\ell+1,\sigma} + \text{h.c.}\big)} \\
+              & \htmlClass{term-u}{+\,U \sum_{\ell,i} n_{\ell i\uparrow}\, n_{\ell i\downarrow}}
+            \end{aligned}\]</div>
+            <figcaption class="eqn-note" aria-live="polite">La figure montre les bandes sans interaction (U = 0) ; U intervient dans le calcul magnétique.</figcaption>
+            <ul class="eqn-terms" hidden>
+              <li data-term="g0">Saut entre sites voisins d'un même plan, <b>γ₀ ≈ 3,16 eV</b>. Seul, il donne les cônes de Dirac du graphène (N = 1 dans la figure).</li>
+              <li data-term="g1">Couplage vertical entre l'atome B d'une couche et l'atome A de la suivante, <b>γ₁ ≈ 0,38 eV</b>. Dans l'empilement ABC, il aplatit les bandes centrales : E ∝ k<sup>N</sup>.</li>
+              <li data-term="u">Répulsion de Hubbard entre deux électrons sur un même site. En champ moyen, elle peut polariser les spins en sens opposés sur les couches extérieures : <b>l'état antiferromagnétique de couche</b>.</li>
+            </ul>
+          </figure>
+        </div>
+
+        <figure class="plate" aria-labelledby="cap-bandes">
+          <canvas id="band-canvas" style="aspect-ratio:5/4" role="img" aria-label="Structure de bandes du graphène ABC près du point K, calculée en direct."></canvas>
+          <div class="controls">
+            <label for="n-layers">Nombre de couches</label>
+            <input id="n-layers" type="range" min="1" max="8" step="1" value="3">
+            <output for="n-layers" id="n-out">N = 3</output>
+            <label for="u-bias">Potentiel entre couches extrêmes</label>
+            <input id="u-bias" type="range" min="0" max="150" step="5" value="0">
+            <output for="u-bias" id="u-out">0 meV</output>
+          </div>
+          <div class="readout" aria-live="polite">
+            <span>Bande basse à |k − K| = 0,02 Å⁻¹ : <b id="r-flat">–</b></span>
+            <span>Gap : <b id="r-gap">–</b></span>
+          </div>
+          <figcaption id="cap-bandes"><b>Fig. 1.</b> Bandes du graphène ABC à N couches près du point K, calculées en direct (liaisons fortes, γ₀ et γ₁ seulement). Quand N augmente, les deux bandes centrales s'aplatissent ; un potentiel entre couches ouvre un gap.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══ BROUILLON 2 : BRAVAIS ═══ -->
+    <section class="lab flip" id="bravais-lab" aria-labelledby="h-bravais">
+      <div class="wrap lab-grid">
+        <div class="lab-text">
+          <h2 id="h-bravais">Réseaux de Bravais du plan</h2>
+          <p>Il n'existe que cinq façons de répéter un point périodiquement dans le plan. Modifiez la base (a₁, a₂) : la figure reconnaît le réseau obtenu et trace sa cellule de Wigner–Seitz.</p>
+          <figure class="eqn">
+            <div class="eqn-math">\[\begin{aligned}
+              &\htmlClass{term-psi}{\psi_{\mathbf k}(\mathbf r+\mathbf R)} = \htmlClass{term-phase}{e^{i\mathbf k\cdot\mathbf R}}\,\psi_{\mathbf k}(\mathbf r) \\[4pt]
+              &\htmlClass{term-R}{\mathbf R = n_1\mathbf a_1 + n_2\mathbf a_2}, \qquad \htmlClass{term-recip}{\mathbf a_i\cdot\mathbf b_j = 2\pi\,\delta_{ij}}
+            \end{aligned}\]</div>
+            <figcaption class="eqn-note" aria-live="polite">Le théorème de Bloch : la périodicité du réseau impose la forme des états électroniques.</figcaption>
+            <ul class="eqn-terms" hidden>
+              <li data-term="psi">État électronique du cristal, évalué en un point translaté d'un vecteur du réseau.</li>
+              <li data-term="phase">La translation ne change que la phase. <b>k</b> n'est défini qu'à un vecteur du réseau réciproque près : on le prend dans la première zone de Brillouin.</li>
+              <li data-term="R">Les nœuds du réseau de Bravais : combinaisons entières de la base (a₁, a₂), les points noirs de la figure.</li>
+              <li data-term="recip">Définition du réseau réciproque, à afficher avec le bouton « Réseau réciproque ».</li>
+            </ul>
+          </figure>
+
+          <div class="ctrl-block">
+            <div class="chips" role="group" aria-label="Choisir un réseau">
+              <button class="chip" type="button" data-lattice="oblique" aria-pressed="false">Oblique</button>
+              <button class="chip" type="button" data-lattice="rect" aria-pressed="false">Rectangulaire</button>
+              <button class="chip" type="button" data-lattice="crect" aria-pressed="false">Rectangulaire centré</button>
+              <button class="chip" type="button" data-lattice="square" aria-pressed="false">Carré</button>
+              <button class="chip" type="button" data-lattice="hex" aria-pressed="true">Hexagonal</button>
+            </div>
+            <div class="controls">
+              <label for="b-ratio">|a₂| / |a₁|</label>
+              <input id="b-ratio" type="range" min="0.5" max="2" step="0.01" value="1">
+              <output for="b-ratio" id="b-ratio-out">1,00</output>
+              <label for="b-angle">Angle entre a₁ et a₂</label>
+              <input id="b-angle" type="range" min="30" max="150" step="1" value="120">
+              <output for="b-angle" id="b-angle-out">120°</output>
+            </div>
+          </div>
+        </div>
+
+        <figure class="plate" aria-labelledby="cap-bravais">
+          <canvas id="bravais" style="aspect-ratio:6/5" role="img" aria-label="Réseau de Bravais 2D avec sa cellule de Wigner–Seitz."></canvas>
+          <div class="chips" role="group" aria-label="Espace affiché" style="margin-top:14px">
+            <button class="chip" type="button" data-space="real" aria-pressed="true">Réseau direct</button>
+            <button class="chip" type="button" data-space="recip" aria-pressed="false">Réseau réciproque</button>
+          </div>
+          <div class="readout" aria-live="polite">
+            <span>Réseau : <b id="b-name">Hexagonal</b></span>
+            <span>Groupe ponctuel : <b id="b-group">6mm</b></span>
+            <span id="b-cond">|a₁| = |a₂|, angle de 120°</span>
+            <span id="b-area"></span>
+          </div>
+          <figcaption id="cap-bravais"><b>Fig. 2.</b> En bleu, la cellule de Wigner–Seitz, ou la première zone de Brillouin dans le réseau réciproque ; en pointillés, la maille primitive. Le type est déterminé sur la base réduite (réduction de Lagrange–Gauss) : deux bases différentes d'un même réseau donnent le même résultat.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══ PROJETS ═══ -->
     <section class="section" id="projets" aria-labelledby="h-projets">
       <div class="wrap section-grid">
         <h2 id="h-projets">Projets</h2>
         <div>
-          <p class="section-lede">Projets de cours et projets personnels, chacun avec un rapport écrit. Cliquez sur un projet pour voir ce qui a été fait et obtenu.</p>
+          <figure class="eqn eqn-wide" style="margin-top:0">
+            <div class="eqn-math">\[
+              \htmlClass{term-t}{\frac{\partial f}{\partial t}}
+              + \htmlClass{term-r}{\dot{\mathbf r}\cdot\nabla_{\mathbf r} f}
+              + \htmlClass{term-k}{\dot{\mathbf k}\cdot\nabla_{\mathbf k} f}
+              = \htmlClass{term-c}{\left(\frac{\partial f}{\partial t}\right)_{\!\text{coll}}}
+            \]</div>
+            <figcaption class="eqn-note" aria-live="polite"><b>Équation de Boltzmann.</b> Elle relie plusieurs projets ci-dessous : sans collisions, c'est l'équation de Vlasov ; avec, c'est celle que résout le Monte Carlo de transport.</figcaption>
+            <ul class="eqn-terms" hidden>
+              <li data-term="t">Évolution de la fonction de distribution <i>f</i>(<b>r</b>, <b>k</b>, <i>t</i>) : le nombre moyen d'électrons en <b>r</b> avec le vecteur d'onde <b>k</b>.</li>
+              <li data-term="r">Dérive : les électrons avancent à la vitesse de groupe <b>v</b> = ∇<sub><b>k</b></sub>ε / ħ.</li>
+              <li data-term="k">Force : les champs font évoluer le vecteur d'onde, ħ<b>k̇</b> = −e(<b>E</b> + <b>v</b> × <b>B</b>).</li>
+              <li data-term="c">Collisions avec les phonons et les impuretés. Nul pour un plasma sans collisions (Vlasov) ; échantillonné événement par événement dans le Monte Carlo.</li>
+            </ul>
+          </figure>
+
+          <p class="section-lede" style="margin-top:28px">Projets de cours et projets personnels. Cliquez sur un projet pour voir ce qui a été fait et obtenu.</p>
 
           <div class="toolbar">
-            <div class="filters" role="group" aria-label="Filtrer par domaine">
-              <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous<span class="n">13</span></button>
+            <div class="chips" role="group" aria-label="Filtrer par domaine">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous<span class="n">12</span></button>
               <button class="chip" type="button" data-filter="phys" aria-pressed="false">Physique<span class="n">5</span></button>
               <button class="chip" type="button" data-filter="math" aria-pressed="false">Maths et statistiques<span class="n">4</span></button>
-              <button class="chip" type="button" data-filter="ing" aria-pressed="false">Ingénierie<span class="n">4</span></button>
+              <button class="chip" type="button" data-filter="ing" aria-pressed="false">Ingénierie<span class="n">3</span></button>
             </div>
             <button class="link-btn" type="button" id="toggle-all">Tout déplier</button>
           </div>
 
-          <!-- Pour activer un lien « Lire le rapport », déposer le PDF dans le dossier rapports/ avec le nom indiqué. -->
           <ul class="projects">
-
             <li data-cat="phys"><details>
               <summary>
                 <div><h3>Liaisons fortes pour le graphène multicouche</h3>
@@ -419,12 +520,12 @@
               </summary>
               <div class="panel">
                 <ul>
-                  <li>Modèles effectifs de basse énergie par Schrieffer–Wolff : dispersion quadratique (AB, ordre 2) et cubique avec bandes plates (ABC, ordre 3) ; anneau nodal pour l'empilement AA.</li>
+                  <li>Modèles effectifs de basse énergie : dispersion quadratique (AB), cubique avec bandes plates (ABC), anneau nodal (AA).</li>
                   <li>Rubans zigzag : ordre antiferromagnétique de bord et ouverture d'un gap en Hubbard champ moyen.</li>
                   <li>Fonctions de Wannier maximalement localisées pour justifier une base orthogonale (S = 𝟙).</li>
                 </ul>
-                <div class="eq">\(H = -t\sum_{\langle ij\rangle} c_i^\dagger c_j + U\sum_i n_{i\uparrow}n_{i\downarrow}\)</div>
-                <div class="panel-foot"><span>Python</span><span>Travail préliminaire du projet RISE-X, rapport en cours de rédaction</span></div>
+                <div class="eq">\(E_\pm(\mathbf k) \approx \pm\,\dfrac{(\hbar v k)^N}{\gamma_1^{\,N-1}}\)</div>
+                <div class="panel-foot">Python. Travail préliminaire du projet RISE-X.</div>
               </div>
             </details></li>
 
@@ -438,11 +539,11 @@
               <div class="panel">
                 <ul>
                   <li>Fermeture de la hiérarchie BBGKY, relation de dispersion de Bohm–Gross, taux d'amortissement par prolongement analytique (contour de Landau, Sokhotski–Plemelj).</li>
-                  <li>Solveur semi-lagrangien <code>vlasov.py</code> : splitting de Strang d'ordre 2, advection spectrale, interpolation par splines cubiques, Poisson par FFT.</li>
+                  <li>Solveur semi-lagrangien <code>vlasov.py</code> : splitting de Strang d'ordre 2, advection spectrale, splines cubiques, Poisson par FFT.</li>
                   <li>Régimes non linéaires simulés : piégeage de particules, modes BGK, instabilité faisceau–plasma.</li>
                 </ul>
                 <div class="eq">\(\partial_t f + v\,\partial_x f - \tfrac{e}{m}E\,\partial_v f = 0\)</div>
-                <div class="panel-foot"><span>Python, NumPy, FFT</span><a href="rapports/landau-vlasov.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">Python, NumPy, FFT</div>
               </div>
             </details></li>
 
@@ -459,8 +560,8 @@
                   <li>Développement de Sommerfeld pour les fermions ; condensation de Bose–Einstein, fraction condensée et lois d'échelle en Γ(s)ζ(s).</li>
                   <li>Numérique : potentiel chimique par la méthode de Brent, quadrature adaptative, changement de variable pour les intégrandes raides.</li>
                 </ul>
-                <div class="eq">\(\int_0^\infty \frac{x^{s-1}}{e^x-1}\,dx = \Gamma(s)\,\zeta(s)\)</div>
-                <div class="panel-foot"><span>Python, SciPy</span><a href="rapports/gaz-quantiques.pdf">Lire le rapport (PDF)</a></div>
+                <div class="eq">\(\displaystyle\int_0^\infty \frac{x^{s-1}}{e^x-1}\,dx = \Gamma(s)\,\zeta(s)\)</div>
+                <div class="panel-foot">Python, SciPy</div>
               </div>
             </details></li>
 
@@ -478,7 +579,7 @@
                   <li>Puissance crayon par crayon (17 × 17) : autoprotection des crayons au Gd₂O₃, pic thermique près du réflecteur, six creux axiaux au niveau des grilles.</li>
                 </ul>
                 <div class="eq">\(k_{\text{eff}} = 1{,}02801\)</div>
-                <div class="panel-foot"><span>OpenMC, Python</span><a href="rapports/nuscale-openmc.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">OpenMC, Python</div>
               </div>
             </details></li>
 
@@ -486,7 +587,7 @@
               <summary>
                 <div><h3>Transport électronique par Monte Carlo en C++</h3>
                   <p class="lede">Résolution stochastique de l'équation de Boltzmann pour un électron dans un semi-conducteur ; courbe vitesse–champ.</p></div>
-                <span class="domain">Physique des semi-conducteurs</span>
+                <span class="domain">Semi-conducteurs</span>
                 <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
               </summary>
               <div class="panel">
@@ -496,7 +597,7 @@
                   <li>Générateur Mersenne Twister (mt19937). Résultat : vitesse de dérive v<sub>d</sub>(E).</li>
                 </ul>
                 <div class="eq">\(\tau = -\Gamma_0^{-1}\ln r\)</div>
-                <div class="panel-foot"><span>C++</span><a href="rapports/monte-carlo-bte.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">C++</div>
               </div>
             </details></li>
 
@@ -514,7 +615,7 @@
                   <li>Stirling, J₀(x) aux grands x, approximation WKB ; approximants de Padé appliqués à Duffing, Schwarzschild et Van der Waals.</li>
                 </ul>
                 <div class="eq">\(Z(g) \sim \sum_n (-1)^n n!\,g^n\)</div>
-                <div class="panel-foot"><span>Mathematica</span><a href="rapports/series-asymptotiques.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">Mathematica</div>
               </div>
             </details></li>
 
@@ -531,8 +632,8 @@
                   <li>Spectre E<sub>n</sub> = ħω(n + ½) obtenu par troncature de la série de Frobenius.</li>
                   <li>Zéros réels (argument de Sturm) et situés dans la région classiquement permise (Cauchy–Lipschitz).</li>
                 </ul>
-                <div class="eq">\(E_n = \hbar\omega\left(n+\tfrac{1}{2}\right)\)</div>
-                <div class="panel-foot"><span>Python</span><a href="rapports/hermite.pdf">Lire le rapport (PDF)</a></div>
+                <div class="eq">\(H_n(x) = (-1)^n e^{x^2}\dfrac{d^n}{dx^n}e^{-x^2}\)</div>
+                <div class="panel-foot">Python</div>
               </div>
             </details></li>
 
@@ -550,7 +651,7 @@
                   <li>Cas périodique (théorie de Floquet) ; contre-exemple de Vinograd (1952) : spectre stable à chaque instant mais solutions qui divergent. Intégrateurs de Magnus.</li>
                 </ul>
                 <div class="eq">\(e^{tA} \geq 0 \iff a_{ij} \geq 0,\ i \neq j\)</div>
-                <div class="panel-foot"><span>Mathematica</span><a href="rapports/positivite-evolution.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">Mathematica</div>
               </div>
             </details></li>
 
@@ -567,8 +668,8 @@
                   <li>Manipulation par enterrement : test du χ² de Pearson (odds ratio de 7,8) ; le jugement majoritaire, fondé sur la médiane, résiste mieux.</li>
                   <li>Régression logistique (AUC = 0,82) : l'entropie de Shannon des préférences est le premier facteur de manipulabilité. Validation sur les données réelles de PrefLib.</li>
                 </ul>
-                <div class="eq">\(\ln\frac{P}{1-P} = \beta_0 + \textstyle\sum_i \beta_i X_i\)</div>
-                <div class="panel-foot"><span>R</span><a href="rapports/systemes-electoraux.pdf">Lire le rapport (PDF)</a></div>
+                <div class="eq">\(\ln\dfrac{P}{1-P} = \beta_0 + \textstyle\sum_i \beta_i X_i\)</div>
+                <div class="panel-foot">R</div>
               </div>
             </details></li>
 
@@ -586,7 +687,7 @@
                   <li>100 tirages Monte Carlo : erreur quadratique comparée à la borne de Cramér–Rao, effet de seuil vers −2 dB ; élargissement angulaire en 1/cos θ vérifié.</li>
                 </ul>
                 <div class="eq">\(P(\theta) = \lVert E_n^{H} a(\theta)\rVert^{-2}\)</div>
-                <div class="panel-foot"><span>Python</span><a href="rapports/radar-music.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">Python</div>
               </div>
             </details></li>
 
@@ -604,7 +705,7 @@
                   <li>État de contrainte local par le cercle de Mohr, critères de Von Mises et de Tresca ; comparaison avec PyBar (Timoshenko contre Euler–Bernoulli).</li>
                 </ul>
                 <div class="eq">\(\sigma_{\text{VM}} = \sqrt{\sigma_x^2 + 3\tau_{xy}^2}\)</div>
-                <div class="panel-foot"><span>Python, PyBar</span><a href="rapports/poutre-hyperstatique.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">Python, PyBar</div>
               </div>
             </details></li>
 
@@ -622,32 +723,75 @@
                   <li>Boîtier paramétrique OpenSCAD imprimé en PLA, avec un passe-câble en chicane contre l'arrachement.</li>
                 </ul>
                 <div class="eq">\(\alpha = T_{\text{ON}}/T \approx 1\,\%\)</div>
-                <div class="panel-foot"><span>Arduino, OpenSCAD</span><a href="rapports/capteur-niveau-eau.pdf">Lire le rapport (PDF)</a></div>
+                <div class="panel-foot">Arduino, OpenSCAD</div>
               </div>
             </details></li>
-
-            <li data-cat="ing"><details>
-              <summary>
-                <div><h3>Visualiseur d'emplois du temps</h3>
-                  <p class="lede">Application web qui lit un calendrier ICS, affiche la semaine et exporte en PDF.</p></div>
-                <span class="domain">Développement web</span>
-                <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-              </summary>
-              <div class="panel">
-                <ul>
-                  <li>Parseur ICS écrit à la main, sans bibliothèque externe.</li>
-                  <li>Mise en page de la semaine et export PDF depuis le navigateur.</li>
-                </ul>
-                <div class="panel-foot"><span>HTML, CSS, JavaScript</span><span>Août 2026</span><a href="https://github.com/Tartox0/" target="_blank" rel="noopener">Voir sur GitHub</a></div>
-              </div>
-            </details></li>
-
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- PARCOURS -->
+    <!-- ═══ BROUILLON 3 : MAGNÉTISME ═══ -->
+    <section class="lab" id="magnetisme" aria-labelledby="h-mag">
+      <div class="wrap lab-grid">
+        <div class="lab-text">
+          <h2 id="h-mag">Ordres magnétiques</h2>
+          <p>Simulation Monte Carlo (algorithme de Metropolis) d'un réseau de 24 × 14 spins. Choisissez un type de magnétisme, puis faites varier la température et le champ.</p>
+          <figure class="eqn">
+            <div class="eqn-math">\[\begin{aligned}
+              H ={}& \htmlClass{term-j}{-\sum_{\langle ij\rangle} J_{ij}\,\mathbf S_i\cdot\mathbf S_j} \\
+              & \htmlClass{term-b}{-\,g\mu_B\,\mathbf B\cdot\sum_i \mathbf S_i}
+            \end{aligned}
+            \qquad
+            \htmlClass{term-cw}{\chi(T) = \frac{C}{T-\theta}}\]</div>
+            <figcaption class="eqn-note" aria-live="polite">La simulation ne garde que la composante S<sub>z</sub> = ±1 de chaque spin (modèle d'Ising).</figcaption>
+            <ul class="eqn-terms" hidden>
+              <li data-term="j">Échange entre spins voisins. <b>J &gt; 0</b> favorise l'alignement (ferromagnétisme), <b>J &lt; 0</b> l'opposition (antiferromagnétisme).</li>
+              <li data-term="b">Effet Zeeman : le champ extérieur favorise les moments parallèles à <b>B</b>.</li>
+              <li data-term="cw">Loi de Curie–Weiss au-dessus de la transition : <i class="m">θ</i> &gt; 0 pour un ferro, <i class="m">θ</i> &lt; 0 pour un antiferro, <i class="m">θ</i> = 0 pour un paramagnétique (loi de Curie). Voir Fig. 3b.</li>
+            </ul>
+          </figure>
+
+          <div class="ctrl-block">
+            <div class="chips" role="group" aria-label="Type de magnétisme">
+              <button class="chip" type="button" data-mode="ferro" aria-pressed="true">Ferromagnétisme</button>
+              <button class="chip" type="button" data-mode="afm" aria-pressed="false">Antiferromagnétisme</button>
+              <button class="chip" type="button" data-mode="ferri" aria-pressed="false">Ferrimagnétisme</button>
+              <button class="chip" type="button" data-mode="para" aria-pressed="false">Paramagnétisme</button>
+              <button class="chip" type="button" data-mode="dia" aria-pressed="false">Diamagnétisme</button>
+              <button class="chip" type="button" data-mode="layer" aria-pressed="false">Magnétisme de couche</button>
+            </div>
+            <p class="cap" id="m-desc" aria-live="polite" style="min-height:4.6em"></p>
+            <div class="controls">
+              <label for="m-T">Température k<sub>B</sub>T / J</label>
+              <input id="m-T" type="range" min="0.1" max="5" step="0.05" value="1.5">
+              <output for="m-T" id="m-T-out">1,50</output>
+              <label for="m-B">Champ μB / J</label>
+              <input id="m-B" type="range" min="-1" max="1" step="0.05" value="0">
+              <output for="m-B" id="m-B-out">0,00</output>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px">
+              <button class="btn btn-sm" type="button" id="m-play">Pause</button>
+              <button class="btn btn-sm" type="button" id="m-shuffle">Mélanger les spins</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <figure class="plate">
+            <canvas id="spins" style="aspect-ratio:24/14" role="img" aria-label="Simulation Monte Carlo d'un réseau de spins."></canvas>
+            <div class="readout" id="m-readout" aria-live="off"></div>
+            <figcaption><b>Fig. 3a.</b> Spins vers le haut en bleu, vers le bas en rouge. La flèche longue est le moment de 1, la courte celui de ½ (ferrimagnétisme).</figcaption>
+          </figure>
+          <figure class="plate" style="margin-top:16px">
+            <canvas id="chi" style="aspect-ratio:2.3/1" role="img" aria-label="Allure de l'inverse de la susceptibilité en fonction de la température."></canvas>
+            <figcaption><b>Fig. 3b.</b> Allure de 1/χ en fonction de T (champ moyen, qualitatif). Le trait vertical suit la température choisie.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PARCOURS ═══ -->
     <section class="section" id="parcours" aria-labelledby="h-parcours">
       <div class="wrap section-grid">
         <h2 id="h-parcours">Parcours</h2>
@@ -658,7 +802,6 @@
               <div>
                 <h3>Cycle ingénieur en physique, SAEP, UM6P</h3>
                 <p>School of Applied and Engineering Physics, Université Mohammed VI Polytechnique, Benguerir.</p>
-                <p class="highlight">Major de la promotion inaugurale (36 élèves) ; moyenne de 17,68/20 sur S5 et S6.</p>
               </div>
             </li>
             <li>
@@ -669,15 +812,14 @@
               </div>
             </li>
           </ol>
-
           <div class="facts">
             <div>
               <h3>Méthodes</h3>
               <ul>
                 <li>Liaisons fortes, Hubbard en champ moyen</li>
-                <li>Théorie des perturbations, Schrieffer–Wolff</li>
+                <li>Modèles effectifs de basse énergie</li>
                 <li>Monte Carlo (transport, neutronique)</li>
-                <li>DFT ; GW + BSE en apprentissage</li>
+                <li>Méthodes spectrales et semi-lagrangiennes</li>
               </ul>
             </div>
             <div>
@@ -702,12 +844,12 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- ═══ CONTACT ═══ -->
     <section class="section" id="contact" aria-labelledby="h-contact">
       <div class="wrap section-grid">
         <h2 id="h-contact">Contact</h2>
         <div>
-          <p class="section-lede" style="margin-bottom:0">Pour un stage, une collaboration ou une question sur un rapport, écrivez-moi.</p>
+          <p class="section-lede" style="margin-bottom:0">Pour un stage, une collaboration ou une question sur un projet, écrivez-moi.</p>
           <a class="contact-mail" href="mailto:abdelhamid.dakir-allah@um6p.ma">abdelhamid.dakir-allah@um6p.ma</a>
           <div class="contact-links">
             <a class="btn" href="https://github.com/Tartox0/" target="_blank" rel="noopener">GitHub : Tartox0</a>
@@ -727,40 +869,88 @@
 
   <script>
   (() => {
-    /* ── Header border on scroll ───────────────────── */
-    const header = document.querySelector('.site-header');
+    const $  = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fr = (x, d = 2) => {
+      if (Math.abs(x) < 0.5 * Math.pow(10, -d)) x = 0;
+      return x.toFixed(d).replace('.', ',').replace('-', '−');
+    };
+    function fitCanvas(cv) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = cv.clientWidth, H = cv.clientHeight;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      return { ctx, W, H };
+    }
+    const redrawers = [];
+    const onTheme = fn => redrawers.push(fn);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => redrawers.forEach(f => f()));
+    if (document.fonts) document.fonts.ready.then(() => redrawers.forEach(f => f()));
+
+    /* ── Header, nav ─────────────────────────────────── */
+    const header = $('.site-header');
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const navLinks = $$('.nav a');
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    ['#recherche', '#projets', '#parcours', '#contact'].forEach(id => spy.observe($(id)));
 
-    /* ── Current section in nav ────────────────────── */
-    const navLinks = [...document.querySelectorAll('.nav a')];
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
-        navLinks.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+    /* ── Interactive equations (after KaTeX) ─────────── */
+    function setupEquations() {
+      $$('.eqn').forEach(eq => {
+        const notes = {};
+        eq.querySelectorAll('.eqn-terms li').forEach(li => { notes[li.dataset.term] = li.innerHTML; });
+        const noteEl = eq.querySelector('.eqn-note');
+        const def = noteEl.innerHTML;
+        const terms = [...eq.querySelectorAll('[class*="term-"]')].filter(sp => sp.closest('.katex-html'));
+        terms.forEach(sp => {
+          const key = [...sp.classList].find(c => c.startsWith('term-')).slice(5);
+          if (!notes[key]) return;
+          sp.classList.add('term');
+          sp.tabIndex = 0;
+          const on = () => {
+            eq.classList.add('is-active');
+            terms.forEach(t => t.classList.toggle('is-on', t === sp));
+            noteEl.innerHTML = notes[key];
+          };
+          const off = () => { eq.classList.remove('is-active'); sp.classList.remove('is-on'); noteEl.innerHTML = def; };
+          sp.addEventListener('mouseenter', on); sp.addEventListener('focus', on); sp.addEventListener('click', on);
+          sp.addEventListener('mouseleave', off); sp.addEventListener('blur', off);
+        });
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement !== 'function') return;
+      renderMathInElement(document.body, {
+        delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
+        trust: ctx => ctx.command === '\\htmlClass',
+        strict: 'ignore', throwOnError: false
+      });
+      setupEquations();
+    });
 
-    /* ── Project filters ───────────────────────────── */
-    const chips = [...document.querySelectorAll('.chip')];
-    const items = [...document.querySelectorAll('.projects > li')];
-    chips.forEach(chip => chip.addEventListener('click', () => {
+    /* ── Project filters ─────────────────────────────── */
+    const fChips = $$('[data-filter]');
+    const items = $$('.projects > li');
+    const toggleBtn = $('#toggle-all');
+    const details = items.map(li => li.querySelector('details'));
+    const visibleDetails = () => details.filter(d => !d.parentElement.hidden);
+    const syncToggle = () => { toggleBtn.textContent = visibleDetails().every(d => d.open) ? 'Tout replier' : 'Tout déplier'; };
+    fChips.forEach(chip => chip.addEventListener('click', () => {
       const f = chip.dataset.filter;
-      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      fChips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
       items.forEach(li => { li.hidden = f !== 'all' && li.dataset.cat !== f; });
       syncToggle();
     }));
-
-    const toggleBtn = document.getElementById('toggle-all');
-    const details = items.map(li => li.querySelector('details'));
-    const visibleDetails = () => details.filter(d => !d.parentElement.hidden);
-    function syncToggle() {
-      const allOpen = visibleDetails().every(d => d.open);
-      toggleBtn.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
-    }
     toggleBtn.addEventListener('click', () => {
       const open = !visibleDetails().every(d => d.open);
       visibleDetails().forEach(d => { d.open = open; });
@@ -768,17 +958,84 @@
     });
     details.forEach(d => d.addEventListener('toggle', syncToggle));
 
-    /* ── Band structure of ABC-stacked N-layer graphene ─────────────
-       Continuum nearest-neighbour model around K, cut along k_x (k_y = 0),
-       so the 2N × 2N Hamiltonian is real symmetric:
-         intralayer  A_l – B_l      : ħv k
-         interlayer  B_l – A_{l+1}  : γ1   (ABC dimers)
-         on-site     layer l        : U (l/(N−1) − 1/2)                     */
-    const G0 = 3.16, G1 = 0.38, A_LAT = 2.46;          // eV, eV, Å
+    /* ── Hero : moiré of twisted bilayer graphene ───────
+       Two honeycomb lattices rotated by ±θ/2. Moiré period L = a / (2 sin(θ/2)), a = 0.246 nm. */
+    (() => {
+      const cv = $('#moire'), inp = $('#theta'), out = $('#theta-out'), outL = $('#moire-L'), hint = $('#moire-hint');
+      let theta = +inp.value, pending = false;
+      const A = 11;
+      function draw() {
+        pending = false;
+        const { ctx, W, H } = fitCanvas(cv);
+        const wide = W > 960;
+        const cx = wide ? W * 0.70 : W * 0.5, cy = wide ? H * 0.47 : H * 0.74;
+        const R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + A;
+        const N = Math.ceil(R / (A * 0.866)) + 1;
+        const d = 1.7;
+        const layers = [[-theta / 2, cssVar('--accent')], [theta / 2, cssVar('--accent-2')]];
+        ctx.globalAlpha = 0.6;
+        for (const [ang, col] of layers) {
+          const t = ang * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+          const a1x = A * c, a1y = A * s;
+          const a2x = A * (0.5 * c - 0.8660254 * s), a2y = A * (0.5 * s + 0.8660254 * c);
+          const bx = (a1x + a2x) / 3, by = (a1y + a2y) / 3;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          for (let m = -N; m <= N; m++) {
+            for (let n = -2 * N; n <= 2 * N; n++) {
+              const x = cx + n * a1x + m * a2x, y = cy + n * a1y + m * a2y;
+              if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
+              ctx.rect(x - d / 2, y - d / 2, d, d);
+              ctx.rect(x + bx - d / 2, y + by - d / 2, d, d);
+            }
+          }
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      function setTheta(v, fromInput) {
+        theta = Math.min(10, Math.max(0.5, v));
+        if (!fromInput) inp.value = theta.toFixed(1);
+        out.textContent = 'θ = ' + fr(theta, 1) + '°';
+        const L = 0.246 / (2 * Math.sin(theta * Math.PI / 360));
+        outL.textContent = 'L ≈ ' + fr(L, 1) + ' nm';
+        hint.textContent = Math.abs(theta - 1.1) <= 0.1
+          ? 'Proche de l\'angle magique (≈ 1,1°) : bandes plates.'
+          : 'Glissez sur le réseau pour tourner une couche.';
+        if (!pending) { pending = true; requestAnimationFrame(draw); }
+      }
+      inp.addEventListener('input', () => { stopIntro(); setTheta(+inp.value, true); });
+      let drag = null;
+      cv.addEventListener('pointerdown', e => { stopIntro(); drag = { x: e.clientX, t: theta }; cv.setPointerCapture(e.pointerId); cv.classList.add('is-dragging'); });
+      cv.addEventListener('pointermove', e => { if (drag) setTheta(drag.t + (e.clientX - drag.x) * 0.012); });
+      const end = () => { drag = null; cv.classList.remove('is-dragging'); };
+      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      new ResizeObserver(() => { if (!pending) { pending = true; requestAnimationFrame(draw); } }).observe(cv);
+      onTheme(draw);
+
+      let introRaf = null;
+      function stopIntro() { if (introRaf) cancelAnimationFrame(introRaf); introRaf = null; }
+      const target = theta;
+      if (REDUCED) setTheta(target);
+      else {
+        const t0 = performance.now(), dur = 1800, from = 9;
+        const step = now => {
+          const u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 3);
+          setTheta(from + (target - from) * e);
+          introRaf = u < 1 ? requestAnimationFrame(step) : null;
+        };
+        introRaf = requestAnimationFrame(step);
+      }
+    })();
+
+    /* ── Fig. 1 : bands of ABC-stacked N-layer graphene ───
+       Continuum nearest-neighbour model near K, cut along k_x (k_y = 0) so the
+       2N × 2N Hamiltonian is real symmetric. */
+    const G0 = 3.16, G1 = 0.38, A_LAT = 2.46;
     const HV = Math.sqrt(3) / 2 * A_LAT * G0;          // ħv ≈ 6.73 eV·Å
     const KMAX = 0.09, EMAX = 0.6, NK = 361;
 
-    function eigSym(a, n) {                            // cyclic Jacobi, in place
+    function eigSym(a, n) {                            // cyclic Jacobi
       for (let sweep = 0; sweep < 60; sweep++) {
         let off = 0;
         for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += a[p][q] * a[p][q];
@@ -789,150 +1046,424 @@
           const th = (a[q][q] - a[p][p]) / (2 * apq);
           const t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
           const c = 1 / Math.sqrt(t * t + 1), s = t * c;
-          for (let k = 0; k < n; k++) {
-            const akp = a[k][p], akq = a[k][q];
-            a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq;
-          }
-          for (let k = 0; k < n; k++) {
-            const apk = a[p][k], aqk = a[q][k];
-            a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk;
-          }
+          for (let k = 0; k < n; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; }
+          for (let k = 0; k < n; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; }
         }
       }
       const ev = new Array(n);
       for (let i = 0; i < n; i++) ev[i] = a[i][i];
       return ev.sort((x, y) => x - y);
     }
-
-    function hamiltonian(N, U, k) {
+    function hamABC(N, U, k) {
       const n = 2 * N, H = Array.from({ length: n }, () => new Float64Array(n));
       for (let l = 0; l < N; l++) {
         const a = 2 * l, b = a + 1, u = N > 1 ? U * (l / (N - 1) - 0.5) : 0;
-        H[a][a] = u; H[b][b] = u;
-        H[a][b] = H[b][a] = HV * k;
+        H[a][a] = u; H[b][b] = u; H[a][b] = H[b][a] = HV * k;
         if (l < N - 1) H[b][a + 2] = H[a + 2][b] = G1;
       }
       return H;
     }
 
-    function computeBands(N, U) {
-      const ks = new Float64Array(NK), E = [];
-      for (let i = 0; i < NK; i++) {
-        const k = -KMAX + 2 * KMAX * i / (NK - 1);
-        ks[i] = k;
-        E.push(eigSym(hamiltonian(N, U, k), 2 * N));
+    (() => {
+      const cv = $('#band-canvas');
+      const nIn = $('#n-layers'), uIn = $('#u-bias');
+      let data = null;
+      function draw() {
+        if (!data) return;
+        const { ctx, W, H } = fitCanvas(cv);
+        const ink2 = cssVar('--ink-2'), ink3 = cssVar('--ink-3'), rule = cssVar('--rule'), accent = cssVar('--accent');
+        const m = { l: 58, r: 10, t: 10, b: 40 };
+        const pw = W - m.l - m.r, ph = H - m.t - m.b;
+        const X = k => m.l + (k + KMAX) / (2 * KMAX) * pw;
+        const Y = e => m.t + (EMAX - e) / (2 * EMAX) * ph;
+        ctx.font = `13px ${cssVar('--sans')}`; ctx.lineWidth = 1;
+        ctx.strokeStyle = rule; ctx.fillStyle = ink3;
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        for (let e = -0.6; e <= 0.601; e += 0.2) {
+          const y = Math.round(Y(e)) + 0.5;
+          ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(W - m.r, y); ctx.stroke();
+          ctx.fillText(fr(e, 1), m.l - 8, y);
+        }
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        for (let k = -0.08; k <= 0.0801; k += 0.04) {
+          const x = Math.round(X(k)) + 0.5;
+          ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke();
+          ctx.fillText(Math.abs(k) < 1e-9 ? 'K' : fr(k, 2), x, m.t + ph + 8);
+        }
+        ctx.fillStyle = ink2;
+        ctx.font = `italic 15px ${cssVar('--serif')}`;
+        ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+        ctx.fillText('k − K  (Å⁻¹)', W - m.r, H - 1);
+        ctx.save(); ctx.translate(13, m.t + ph / 2); ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('E  (eV)', 0, 0); ctx.restore();
+
+        ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, pw, ph); ctx.clip();
+        const N = data.N; ctx.lineJoin = 'round';
+        for (let b = 0; b < 2 * N; b++) {
+          const low = b === N - 1 || b === N;
+          ctx.strokeStyle = low ? accent : ink3; ctx.lineWidth = low ? 2.4 : 1.1; ctx.globalAlpha = low ? 1 : 0.85;
+          ctx.beginPath();
+          for (let i = 0; i < NK; i++) { const x = X(data.ks[i]), y = Y(data.E[i][b]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.stroke();
+        }
+        ctx.restore(); ctx.globalAlpha = 1;
       }
-      return { ks, E };
-    }
-
-    const canvas = document.getElementById('band-canvas');
-    const ctx = canvas.getContext('2d');
-    const nIn = document.getElementById('n-layers'), uIn = document.getElementById('u-bias');
-    const nOut = document.getElementById('n-out'), uOut = document.getElementById('u-out');
-    const rFlat = document.getElementById('r-flat'), rGap = document.getElementById('r-gap');
-    const fmt = (x, d = 2) => x.toFixed(d).replace('.', ',').replace('-', '−');
-    let data = null;
-
-    function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-
-    function draw() {
-      if (!data) return;
-      const dpr = window.devicePixelRatio || 1;
-      const W = canvas.clientWidth, H = canvas.clientHeight;
-      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
-        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      function update() {
+        const N = +nIn.value, U = +uIn.value / 1000;
+        const ks = new Float64Array(NK), E = [];
+        for (let i = 0; i < NK; i++) { const k = -KMAX + 2 * KMAX * i / (NK - 1); ks[i] = k; E.push(eigSym(hamABC(N, U, k), 2 * N)); }
+        data = { N, ks, E };
+        $('#n-out').textContent = 'N = ' + N;
+        $('#u-out').textContent = uIn.value + ' meV';
+        let gap = Infinity;
+        for (let i = 0; i < NK; i++) gap = Math.min(gap, E[i][N] - E[i][N - 1]);
+        $('#r-flat').textContent = Math.round(eigSym(hamABC(N, U, 0.02), 2 * N)[N] * 1000) + ' meV';
+        $('#r-gap').textContent = gap < 5e-4 ? 'aucun' : Math.round(gap * 1000) + ' meV';
+        draw();
       }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      nIn.addEventListener('input', update); uIn.addEventListener('input', update);
+      new ResizeObserver(draw).observe(cv); onTheme(draw);
+      update();
+    })();
 
-      const ink2 = css('--ink-2'), ink3 = css('--ink-3'), rule = css('--rule'), accent = css('--accent');
-      const m = { l: 58, r: 10, t: 10, b: 38 };
-      const pw = W - m.l - m.r, ph = H - m.t - m.b;
-      const X = k => m.l + (k + KMAX) / (2 * KMAX) * pw;
-      const Y = e => m.t + (EMAX - e) / (2 * EMAX) * ph;
+    /* ── Fig. 2 : 2D Bravais lattices ─────────────────── */
+    (() => {
+      const cv = $('#bravais');
+      const rIn = $('#b-ratio'), pIn = $('#b-angle');
+      const lChips = $$('[data-lattice]'), sChips = $$('[data-space]');
+      let space = 'real';
+      const TYPES = {
+        oblique: { name: 'Oblique',              group: '2',   cond: 'aucune contrainte sur la base' },
+        rect:    { name: 'Rectangulaire',        group: '2mm', cond: '|a₁| ≠ |a₂|, angle de 90°' },
+        crect:   { name: 'Rectangulaire centré', group: '2mm', cond: 'base réduite de deux vecteurs de même longueur' },
+        square:  { name: 'Carré',                group: '4mm', cond: '|a₁| = |a₂|, angle de 90°' },
+        hex:     { name: 'Hexagonal',            group: '6mm', cond: '|a₁| = |a₂|, angle de 60° ou 120°' }
+      };
+      const PRESET = { oblique: [1.3, 75], rect: [1.5, 90], crect: [1, 70], square: [1, 90], hex: [1, 120] };
+      const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
-      ctx.font = `12px ${css('--sans')}`;
-      ctx.lineWidth = 1;
-
-      // grid + ticks
-      ctx.strokeStyle = rule; ctx.fillStyle = ink3;
-      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      for (let e = -0.6; e <= 0.601; e += 0.2) {
-        const y = Math.round(Y(e)) + 0.5;
-        ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(W - m.r, y); ctx.stroke();
-        ctx.fillText(fmt(e, 1), m.l - 8, y);
+      function classify(a, b) {                       // Lagrange–Gauss reduction, then classify
+        a = a.slice(); b = b.slice();
+        for (let it = 0; it < 60; it++) {
+          if (dot(b, b) < dot(a, a)) [a, b] = [b, a];
+          const m = Math.round(dot(a, b) / dot(a, a));
+          if (m === 0) break;
+          b = [b[0] - m * a[0], b[1] - m * a[1]];
+        }
+        if (dot(b, b) < dot(a, a)) [a, b] = [b, a];
+        const la = Math.sqrt(dot(a, a)), lb = Math.sqrt(dot(b, b)), c = dot(a, b) / (la * lb);
+        const eqL = Math.abs(lb / la - 1) < 0.006, right = Math.abs(c) < 0.006, sixty = Math.abs(Math.abs(c) - 0.5) < 0.006;
+        if (eqL && right) return 'square';
+        if (eqL && sixty) return 'hex';
+        if (right) return 'rect';
+        if (eqL || Math.abs(2 * Math.abs(dot(a, b)) - la * la) < 0.012 * la * la) return 'crect';
+        return 'oblique';
       }
-      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      for (let k = -0.08; k <= 0.0801; k += 0.04) {
-        const x = Math.round(X(k)) + 0.5;
-        ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke();
-        ctx.fillText(Math.abs(k) < 1e-9 ? 'K' : fmt(k, 2), x, m.t + ph + 7);
+      function clip(poly, R) {                         // keep p·R ≤ |R|²/2
+        const h = dot(R, R) / 2, f = p => dot(p, R) - h, out = [];
+        for (let i = 0; i < poly.length; i++) {
+          const P = poly[i], Q = poly[(i + 1) % poly.length], fp = f(P), fq = f(Q);
+          if (fp <= 0) out.push(P);
+          if ((fp < 0 && fq > 0) || (fp > 0 && fq < 0)) { const t = fp / (fp - fq); out.push([P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]); }
+        }
+        return out;
       }
-      // axis titles
-      ctx.fillStyle = ink2;
-      ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-      ctx.fillText('k − K (Å⁻¹)', W - m.r, H - 1);
-      ctx.save();
-      ctx.translate(12, m.t + ph / 2); ctx.rotate(-Math.PI / 2);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('E (eV)', 0, 0);
-      ctx.restore();
+      function wignerSeitz(v1, v2) {
+        let poly = [[-1e3, -1e3], [1e3, -1e3], [1e3, 1e3], [-1e3, 1e3]];
+        for (let n = -6; n <= 6; n++) for (let m = -6; m <= 6; m++) {
+          if (!n && !m) continue;
+          poly = clip(poly, [n * v1[0] + m * v2[0], n * v1[1] + m * v2[1]]);
+        }
+        return poly;
+      }
+      function arrow(ctx, x0, y0, x1, y1, col, label) {
+        const ang = Math.atan2(y1 - y0, x1 - x0), hl = 10;
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - Math.cos(ang) * hl * 0.7, y1 - Math.sin(ang) * hl * 0.7); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - hl * Math.cos(ang - 0.38), y1 - hl * Math.sin(ang - 0.38));
+        ctx.lineTo(x1 - hl * Math.cos(ang + 0.38), y1 - hl * Math.sin(ang + 0.38));
+        ctx.closePath(); ctx.fill();
+        ctx.font = `bold italic 17px ${cssVar('--serif')}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label[0], x1 + Math.cos(ang) * 16 - 3, y1 + Math.sin(ang) * 16);
+        ctx.font = `italic 12px ${cssVar('--serif')}`;
+        ctx.fillText(label[1], x1 + Math.cos(ang) * 16 + 6, y1 + Math.sin(ang) * 16 + 6);
+      }
 
-      // bands
-      ctx.save();
-      ctx.beginPath(); ctx.rect(m.l, m.t, pw, ph); ctx.clip();
-      const N = data.N, nb = 2 * N;
-      ctx.lineJoin = 'round';
-      for (let b = 0; b < nb; b++) {
-        const low = b === N - 1 || b === N;
-        ctx.strokeStyle = low ? accent : ink3;
-        ctx.lineWidth = low ? 2.4 : 1.2;
-        ctx.globalAlpha = low ? 1 : 0.8;
+      function draw() {
+        const { ctx, W, H } = fitCanvas(cv);
+        const r = +rIn.value, phi = +pIn.value * Math.PI / 180;
+        const a1 = [1, 0], a2 = [r * Math.cos(phi), r * Math.sin(phi)];
+        const kind = classify(a1, a2);
+        const area = Math.abs(a1[0] * a2[1] - a1[1] * a2[0]);
+        let v1, v2, scale, names;
+        const unit = Math.min(W, H) / (space === 'real' ? 5 : 4.4);
+        if (space === 'real') { v1 = a1; v2 = a2; scale = unit; names = [['a', '1'], ['a', '2']]; }
+        else {
+          const A = a1[0] * a2[1] - a1[1] * a2[0], k = 2 * Math.PI / A;
+          v1 = [k * a2[1], -k * a2[0]]; v2 = [-k * a1[1], k * a1[0]];
+          scale = unit / (2 * Math.PI); names = [['b', '1'], ['b', '2']];
+        }
+        const cx = W / 2, cy = H / 2;
+        const P = p => [cx + p[0] * scale, cy - p[1] * scale];
+        const accent = cssVar('--accent'), ink = cssVar('--ink'), ink3 = cssVar('--ink-3'), rule = cssVar('--rule');
+        const ws = wignerSeitz(v1, v2);
+
+        // lattice points
+        const pts = [];
+        for (let n = -30; n <= 30; n++) for (let m = -30; m <= 30; m++) {
+          const q = P([n * v1[0] + m * v2[0], n * v1[1] + m * v2[1]]);
+          if (q[0] > -60 && q[0] < W + 60 && q[1] > -60 && q[1] < H + 60) pts.push(q);
+        }
+        // Voronoi tiling (all WS cells)
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
         ctx.beginPath();
-        for (let i = 0; i < NK; i++) {
-          const x = X(data.ks[i]), y = Y(data.E[i][b]);
-          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        for (const q of pts) {
+          ws.forEach((v, i) => { const x = q[0] + v[0] * scale, y = q[1] - v[1] * scale; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+          ctx.closePath();
         }
         ctx.stroke();
+        // central cell
+        ctx.beginPath();
+        ws.forEach((v, i) => { const q = P(v); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+        ctx.closePath();
+        ctx.fillStyle = cssVar('--accent-soft'); ctx.fill();
+        ctx.strokeStyle = accent; ctx.lineWidth = 1.6; ctx.stroke();
+        // primitive cell
+        const o = P([0, 0]), p1 = P(v1), p2 = P(v2), p12 = P([v1[0] + v2[0], v1[1] + v2[1]]);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = ink3; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(p1[0], p1[1]); ctx.lineTo(p12[0], p12[1]); ctx.lineTo(p2[0], p2[1]); ctx.closePath(); ctx.stroke();
+        ctx.setLineDash([]);
+        // points
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        for (const q of pts) { ctx.moveTo(q[0] + 3.2, q[1]); ctx.arc(q[0], q[1], 3.2, 0, 2 * Math.PI); }
+        ctx.fill();
+        // basis vectors
+        arrow(ctx, o[0], o[1], p1[0], p1[1], accent, names[0]);
+        arrow(ctx, o[0], o[1], p2[0], p2[1], accent, names[1]);
+
+        // high-symmetry points (reciprocal space, exact presets only)
+        if (space === 'recip') {
+          const lbl = [['Γ', [0, 0]]];
+          const deg = +pIn.value;
+          if (kind === 'hex' && r === 1) {
+            const dir = [Math.cos(Math.atan2(v1[1], v1[0]) + Math.PI / 6), Math.sin(Math.atan2(v1[1], v1[0]) + Math.PI / 6)];
+            const K = ws.reduce((best, v) => dot(v, dir) > dot(best, dir) ? v : best, ws[0]);
+            lbl.push(['M', [v1[0] / 2, v1[1] / 2]], ['K', K]);
+          } else if ((kind === 'square' || kind === 'rect') && deg === 90) {
+            lbl.push(['X', [v1[0] / 2, v1[1] / 2]], [kind === 'square' ? 'M' : 'S', [(v1[0] + v2[0]) / 2, (v1[1] + v2[1]) / 2]]);
+            if (kind === 'rect') lbl.push(['Y', [v2[0] / 2, v2[1] / 2]]);
+          }
+          ctx.font = `15px ${cssVar('--serif')}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+          for (const [t, v] of lbl) {
+            const q = P(v);
+            ctx.fillStyle = cssVar('--paper'); ctx.strokeStyle = cssVar('--accent-2'); ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(q[0], q[1], 4.2, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = cssVar('--accent-2'); ctx.fillText(t, q[0] + 6, q[1] - 3);
+          }
+        }
+
+        // readouts
+        const T = TYPES[kind];
+        $('#b-name').textContent = T.name; $('#b-group').textContent = T.group; $('#b-cond').textContent = T.cond;
+        $('#b-area').textContent = space === 'real'
+          ? 'Aire de la maille : ' + fr(area, 2) + ' |a₁|²'
+          : 'Aire de la zone de Brillouin : (2π)² / ' + fr(area, 2);
+        lChips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.lattice === kind)));
+        $('#b-ratio-out').textContent = fr(r, 2);
+        $('#b-angle-out').textContent = pIn.value + '°';
       }
-      ctx.restore();
-      ctx.globalAlpha = 1;
-    }
-
-    function update() {
-      const N = +nIn.value, U = +uIn.value / 1000;
-      const { ks, E } = computeBands(N, U);
-      data = { N, ks, E };
-      nOut.textContent = 'N = ' + N;
-      uOut.textContent = uIn.value + ' meV';
-
-      // readouts
-      let gap = Infinity;
-      for (let i = 0; i < NK; i++) gap = Math.min(gap, E[i][N] - E[i][N - 1]);
-      const flat = eigSym(hamiltonian(N, U, 0.02), 2 * N)[N];
-      rFlat.textContent = Math.round(flat * 1000) + ' meV';
-      rGap.textContent = gap < 5e-4 ? 'aucun' : Math.round(gap * 1000) + ' meV';
+      lChips.forEach(c => c.addEventListener('click', () => { const [r, p] = PRESET[c.dataset.lattice]; rIn.value = r; pIn.value = p; draw(); }));
+      sChips.forEach(c => c.addEventListener('click', () => { space = c.dataset.space; sChips.forEach(s => s.setAttribute('aria-pressed', String(s === c))); draw(); }));
+      rIn.addEventListener('input', draw); pIn.addEventListener('input', draw);
+      new ResizeObserver(draw).observe(cv); onTheme(draw);
       draw();
-    }
+    })();
 
-    let intro = null;
-    const stopIntro = () => { if (intro) { clearInterval(intro); intro = null; } };
-    nIn.addEventListener('input', () => { stopIntro(); update(); });
-    uIn.addEventListener('input', () => { stopIntro(); update(); });
-    new ResizeObserver(draw).observe(canvas);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
-    document.fonts && document.fonts.ready.then(draw);
+    /* ── Fig. 3 : magnetic orders, Metropolis on a 24 × 14 Ising lattice ── */
+    (() => {
+      const cv = $('#spins'), chiCv = $('#chi');
+      const LX = 24, LY = 14, NS = LX * LY;
+      const s = new Int8Array(NS), mu = new Float32Array(NS);
+      const TC = 2 / Math.log(1 + Math.SQRT2);         // Onsager, ≈ 2.269
+      const MODES = {
+        ferro: { Jx: 1, Jy: 1, Tc: TC,
+          desc: 'J &gt; 0 : les spins voisins s\'alignent. Sous T<sub>c</sub> ≈ 2,27 J/k<sub>B</sub> (solution exacte d\'Onsager en 2D), une aimantation spontanée apparaît sans champ. Exemples : fer, cobalt, nickel.' },
+        afm: { Jx: -1, Jy: -1, Tc: TC,
+          desc: 'J &lt; 0 : les spins voisins s\'opposent. Aimantation totale nulle, mais ordre alterné sous la température de Néel T<sub>N</sub> ≈ 2,27 J/k<sub>B</sub>. Exemples : MnO, NiO.' },
+        ferri: { Jx: -1, Jy: -1, ferri: true, Tc: TC / 2,
+          desc: 'Deux sous-réseaux opposés, de moments inégaux (ici 1 et ½) : l\'aimantation nette ne s\'annule pas. T<sub>c</sub> ≈ 1,13 J/k<sub>B</sub>. Exemple : la magnétite Fe₃O₄.' },
+        para: { Jx: 0, Jy: 0, Tc: null,
+          desc: 'Pas de couplage : les moments ne s\'alignent que sous champ, avec ⟨m⟩ = tanh(μB / k<sub>B</sub>T), d\'où la loi de Curie χ = C/T à faible champ.' },
+        dia: { dia: true,
+          desc: 'Pas de moment permanent : le champ induit des courants orbitaux dont le moment s\'oppose à B (loi de Lenz). χ ≈ −10⁻⁵, indépendant de T. Exemples : cuivre, eau ; le graphite est l\'un des plus forts.' },
+        layer: { Jx: 1, Jy: -1, Tc: TC, layer: true,
+          desc: 'Ordre ferromagnétique dans chaque couche (ligne), opposé d\'une couche à la suivante : antiferromagnétisme de type A, comme dans CrI₃ bicouche. C\'est le cousin, sur réseau de spins, de l\'état antiferromagnétique de couche du graphène ABC.' }
+      };
+      let mode = 'ferro', T = 1.5, B = 0, playing = !REDUCED, visible = false, raf = null;
+      const avg = { m: 0, ms: 0, ml: 0, ma: 0, mb: 0 };
 
-    // One orchestrated moment: on load, step N from 1 to 3 to show what the figure does.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      update();
-    } else {
-      nIn.value = 1; update();
-      intro = setInterval(() => {
-        if (+nIn.value >= 3) return stopIntro();
-        nIn.value = +nIn.value + 1; update();
-      }, 650);
-    }
+      function setMu() { for (let i = 0; i < NS; i++) { const x = i % LX, y = (i / LX) | 0; mu[i] = MODES[mode].ferri && (x + y) % 2 ? 0.5 : 1; } }
+      function shuffle() { for (let i = 0; i < NS; i++) s[i] = Math.random() < 0.5 ? 1 : -1; Object.keys(avg).forEach(k => avg[k] = 0); }
+      function sweep() {
+        const M = MODES[mode];
+        for (let k = 0; k < NS; k++) {
+          const i = (Math.random() * NS) | 0, x = i % LX, y = (i / LX) | 0;
+          const l = y * LX + (x + LX - 1) % LX, r = y * LX + (x + 1) % LX;
+          const u = ((y + LY - 1) % LY) * LX + x, d = ((y + 1) % LY) * LX + x;
+          const h = M.Jx * (mu[l] * s[l] + mu[r] * s[r]) + M.Jy * (mu[u] * s[u] + mu[d] * s[d]) + B;
+          const dE = 2 * s[i] * mu[i] * h;
+          if (dE <= 0 || Math.random() < Math.exp(-dE / T)) s[i] = -s[i];
+        }
+      }
+      function measure() {
+        let m = 0, mtot = 0, ms = 0, ml = 0, ma = 0, mb = 0;
+        for (let i = 0; i < NS; i++) {
+          const x = i % LX, y = (i / LX) | 0, v = mu[i] * s[i];
+          m += v; mtot += mu[i]; ms += ((x + y) % 2 ? -1 : 1) * s[i]; ml += (y % 2 ? -1 : 1) * s[i];
+          if ((x + y) % 2) mb += v; else ma += v;
+        }
+        const a = 0.08;
+        avg.m += a * (m / mtot - avg.m); avg.ms += a * (Math.abs(ms / NS) - avg.ms); avg.ml += a * (Math.abs(ml / NS) - avg.ml);
+        avg.ma += a * (ma / (NS / 2) - avg.ma); avg.mb += a * (mb / (NS / 2) - avg.mb);
+      }
+
+      function drawSpins() {
+        const { ctx, W, H } = fitCanvas(cv);
+        const c = W / LX, M = MODES[mode];
+        const up = cssVar('--accent'), down = cssVar('--accent-2'), ink3 = cssVar('--ink-3');
+        if (M.layer) {
+          ctx.fillStyle = cssVar('--paper-2');
+          for (let y = 0; y < LY; y += 2) ctx.fillRect(0, y * c, W, c);
+        }
+        ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.4, c * 0.075);
+        if (M.dia) {
+          ctx.strokeStyle = ink3; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
+          ctx.beginPath();
+          for (let i = 0; i < NS; i++) { const x = (i % LX + 0.5) * c, y = (((i / LX) | 0) + 0.5) * c; ctx.moveTo(x + c * 0.4, y); ctx.arc(x, y, c * 0.4, 0, 2 * Math.PI); }
+          ctx.stroke(); ctx.globalAlpha = 1;
+          if (Math.abs(B) > 0.001) drawArrows(ctx, c, () => -Math.sign(B), () => Math.abs(B) * 0.85, up, down);
+          return;
+        }
+        drawArrows(ctx, c, i => s[i], i => mu[i], up, down);
+      }
+      function drawArrows(ctx, c, dir, len, up, down) {
+        for (const sign of [1, -1]) {
+          ctx.strokeStyle = ctx.fillStyle = sign > 0 ? up : down;
+          ctx.lineWidth = Math.max(1.4, c * 0.075);
+          const heads = new Path2D(), shafts = new Path2D();
+          for (let i = 0; i < NS; i++) {
+            if (dir(i) !== sign) continue;
+            const x = (i % LX + 0.5) * c, y = (((i / LX) | 0) + 0.5) * c, L = 0.68 * c * len(i), hw = c * 0.15, hl = c * 0.2;
+            const tip = y - sign * L / 2, tail = y + sign * L / 2;
+            shafts.moveTo(x, tail); shafts.lineTo(x, tip + sign * hl * 0.6);
+            heads.moveTo(x, tip); heads.lineTo(x - hw, tip + sign * hl); heads.lineTo(x + hw, tip + sign * hl); heads.closePath();
+          }
+          ctx.stroke(shafts); ctx.fill(heads);
+        }
+      }
+
+      // 1/χ(T) qualitative curves (units of J/k_B and C = 1)
+      const CURVES = {
+        para:  { label: 'para',      f: t => t },
+        ferro: { label: 'ferro',     f: t => t >= TC ? t - TC : null },
+        afm:   { label: 'antiferro', f: t => t >= TC ? t + TC : 2 * TC + 0.9 * (TC - t) ** 2 },
+        ferri: { label: 'ferri',     f: t => t > TC / 2 ? (t - TC / 2) * (t + 1) / (t - 0.6) : null }
+      };
+      const curveFor = m => m === 'layer' ? 'afm' : m;
+      function drawChi() {
+        const { ctx, W, H } = fitCanvas(chiCv);
+        const m = { l: 40, r: 70, t: 10, b: 30 }, pw = W - m.l - m.r, ph = H - m.t - m.b, TMAX = 5, YMAX = 8;
+        const X = t => m.l + t / TMAX * pw, Y = y => m.t + ph - y / YMAX * ph;
+        const ink2 = cssVar('--ink-2'), ink3 = cssVar('--ink-3'), rule = cssVar('--rule'), accent = cssVar('--accent');
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(m.l + 0.5, m.t); ctx.lineTo(m.l + 0.5, m.t + ph + 0.5); ctx.lineTo(m.l + pw, m.t + ph + 0.5); ctx.stroke();
+        ctx.fillStyle = ink3; ctx.font = `12px ${cssVar('--sans')}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        for (let t = 0; t <= TMAX; t++) ctx.fillText(String(t), X(t), m.t + ph + 6);
+        ctx.fillStyle = ink2; ctx.font = `italic 15px ${cssVar('--serif')}`;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('T', X(TMAX) + 8, m.t + ph - 4);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('1/χ', 6, m.t);
+
+        ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, pw + 2, ph); ctx.clip();
+        const cur = curveFor(mode);
+        const labels = [];
+        for (const [key, cv_] of Object.entries(CURVES)) {
+          const on = key === cur && mode !== 'dia';
+          ctx.strokeStyle = on ? accent : ink3; ctx.lineWidth = on ? 2.4 : 1; ctx.globalAlpha = on ? 1 : 0.45;
+          ctx.beginPath(); let started = false, last = null;
+          for (let i = 0; i <= 300; i++) {
+            const t = 0.02 + i / 300 * (TMAX - 0.02), y = cv_.f(t);
+            if (y === null || !isFinite(y)) { started = false; continue; }
+            const px = X(t), py = Y(Math.min(y, YMAX + 1));
+            started ? ctx.lineTo(px, py) : ctx.moveTo(px, py); started = true; last = [px, py, y];
+          }
+          ctx.stroke();
+          if (last && last[2] <= YMAX) labels.push([cv_.label, last[1], on]);
+        }
+        ctx.restore(); ctx.globalAlpha = 1;
+        ctx.font = `13px ${cssVar('--sans')}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        labels.sort((a, b) => a[1] - b[1]);
+        let prev = -99;
+        for (const [txt, y, on] of labels) { const yy = Math.max(y, prev + 15); ctx.fillStyle = on ? accent : ink3; ctx.fillText(txt, m.l + pw + 6, yy); prev = yy; }
+
+        // current temperature
+        ctx.strokeStyle = cssVar('--accent-2'); ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(X(T) + 0.5, m.t); ctx.lineTo(X(T) + 0.5, m.t + ph); ctx.stroke(); ctx.setLineDash([]);
+        if (mode !== 'dia') {
+          const y = CURVES[cur].f(T);
+          if (y !== null && y <= YMAX) { ctx.fillStyle = cssVar('--accent-2'); ctx.beginPath(); ctx.arc(X(T), Y(y), 4, 0, 2 * Math.PI); ctx.fill(); }
+        } else {
+          ctx.fillStyle = ink2; ctx.font = `italic 15px ${cssVar('--serif')}`; ctx.textAlign = 'center';
+          ctx.fillText('χ < 0 : le diamagnétisme est hors de ce graphe', m.l + pw / 2, m.t + ph * 0.45);
+        }
+      }
+
+      function readout() {
+        const M = MODES[mode], el = $('#m-readout');
+        const tc = M.Tc ? ` <span>T / T<sub>c</sub> = <b>${fr(T / M.Tc, 2)}</b></span>` : '';
+        let html;
+        if (mode === 'ferro') html = `<span>Aimantation ⟨m⟩ = <b>${fr(avg.m)}</b></span>`;
+        else if (mode === 'afm') html = `<span>⟨m⟩ = <b>${fr(avg.m)}</b></span><span>Alternée |⟨m<sub>s</sub>⟩| = <b>${fr(avg.ms)}</b></span>`;
+        else if (mode === 'ferri') html = `<span>Nette ⟨m⟩ = <b>${fr(avg.m)}</b></span><span>Sous-réseaux : <b>${fr(avg.ma)}</b> et <b>${fr(avg.mb)}</b></span>`;
+        else if (mode === 'para') html = `<span>⟨m⟩ = <b>${fr(avg.m)}</b></span><span>Théorie tanh(B/T) = <b>${fr(Math.tanh(B / T))}</b></span>`;
+        else if (mode === 'dia') html = `<span>Moment induit opposé à B, proportionnel à |B|</span>`;
+        else html = `<span>⟨m⟩ = <b>${fr(avg.m)}</b></span><span>Alternée de couche |⟨m<sub>c</sub>⟩| = <b>${fr(avg.ml)}</b></span>`;
+        el.innerHTML = html + (mode === 'dia' ? '' : tc);
+      }
+
+      function frame() {
+        raf = null;
+        if (!(playing && visible)) return;
+        if (mode !== 'dia') { for (let k = 0; k < 3; k++) sweep(); measure(); }
+        drawSpins(); readout();
+        raf = requestAnimationFrame(frame);
+      }
+      const kick = () => { if (!raf && playing && visible) raf = requestAnimationFrame(frame); };
+      const still = () => { drawSpins(); drawChi(); readout(); };
+
+      const tIn = $('#m-T'), bIn = $('#m-B'), playBtn = $('#m-play');
+      $$('[data-mode]').forEach(c => c.addEventListener('click', () => {
+        mode = c.dataset.mode;
+        $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+        $('#m-desc').innerHTML = MODES[mode].desc;
+        tIn.disabled = mode === 'dia';
+        setMu(); still(); kick();
+      }));
+      tIn.addEventListener('input', () => { T = +tIn.value; $('#m-T-out').textContent = fr(T, 2); drawChi(); readout(); kick(); });
+      bIn.addEventListener('input', () => { B = +bIn.value; $('#m-B-out').textContent = fr(B, 2); if (!playing || mode === 'dia') drawSpins(); readout(); kick(); });
+      playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Lecture'; kick(); });
+      $('#m-shuffle').addEventListener('click', () => { shuffle(); still(); kick(); });
+      playBtn.textContent = playing ? 'Pause' : 'Lecture';
+
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }, { threshold: 0.05 }).observe(cv);
+      const ro = new ResizeObserver(() => { drawSpins(); drawChi(); }); ro.observe(cv); ro.observe(chiCv);
+      onTheme(still);
+
+      $('#m-desc').innerHTML = MODES[mode].desc;
+      setMu(); shuffle(); still();
+    })();
   })();
   </script>
 </body>
